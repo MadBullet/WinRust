@@ -1,8 +1,7 @@
--rwxr-xr-x 2 runneradmin 197121 4315648 Dec 22 13:11 target/release/WinRust.exe
--rwxr-xr-x 2 runneradmin 197121 4387840 Dec 22 13:11 target/release/winrust-desktop.exe
--rwxr-xr-x 2 runneradmin 197121  946688 Dec 22 13:10 target/release/winrust-driver.exe
--rwxr-xr-x 2 runneradmin 197121 4461056 Dec 22 13:11 target/release/winrust-explorer.exe
--rwxr-xr-x 2 runneradmin 197121 4169216 Dec 22 13:12 target/release/winrust-services.exe
--rwxr-xr-x 2 runneradmin 197121 4183552 Dec 22 13:11 target/release/winrust-sysctl.exe
--rwxr-xr-x 2 runneradmin 197121 4311040 Dec 22 13:12 target/release/winrust-taskmgr.exe
-2.4G	target
+-rwxr-xr-x 2 runneradmin 197121 4316672 Dec 22 16:48 target/release/WinRust.exe
+-rwxr-xr-x 2 runneradmin 197121 4388352 Dec 22 16:48 target/release/winrust-desktop.exe
+-rwxr-xr-x 2 runneradmin 197121  946688 Dec 22 16:47 target/release/winrust-driver.exe
+-rwxr-xr-x 2 runneradmin 197121 4170240 Dec 22 16:48 target/release/winrust-services.exe
+-rwxr-xr-x 2 runneradmin 197121 4184576 Dec 22 16:48 target/release/winrust-sysctl.exe
+-rwxr-xr-x 2 runneradmin 197121 4312576 Dec 22 16:48 target/release/winrust-taskmgr.exe
+2.1G	target
