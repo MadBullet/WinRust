@@ -68,7 +68,7 @@ windows-sys = { version = "0.59", features = [
     "Win32_System_Ole",
     "Win32_System_Restore",
     "Win32_System_ApplicationInstallationAndServicing",
-    "Win32_Printing_PrintSpooler",
+    "Win32_Graphics_Printing",
 ] }
 eframe = { version = "0.29", default-features = false, features = ["glow", "default_fonts"] }
 egui = "0.29"

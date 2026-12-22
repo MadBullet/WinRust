@@ -257,7 +257,7 @@ pub fn printer_count() -> Option<u32> {
     // `PRINTER_INFO_4` — the level that returns immediately from the
     // registry cache without any RPC, documented value 4.
     const PRINTER_INFO_4: u32 = 4;
-    use windows_sys::Win32::Printing::PrintSpooler::EnumPrintersW;
+    use windows_sys::Win32::Graphics::Printing::EnumPrintersW;
     // First call: no buffer — Windows returns the required buffer size.
     let mut needed = 0u32;
     let mut returned = 0u32;
