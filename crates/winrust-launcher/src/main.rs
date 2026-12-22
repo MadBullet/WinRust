@@ -21,12 +21,12 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 use winrust_core::i18n::{self, Lang};
 use winrust_core::install::{self, Integration, TargetSpec};
-use winrust_core::tune;
 use winrust_core::process;
 use winrust_core::restore;
 use winrust_core::service::{ScManager, ServiceState};
 use winrust_core::shell;
 use winrust_core::system;
+use winrust_core::tune;
 use winrust_core::user;
 use winrust_core::{t, tf, ts};
 
@@ -881,7 +881,10 @@ impl LauncherApp {
                         self.backups.insert(0, session);
                         self.log(LogKind::Ok, tf!("{} backup saved", ts(tweak.title())));
                     }
-                    Err(e) => self.log(LogKind::Warn, tf!("{} backup not saved: {}", ts(tweak.title()), e)),
+                    Err(e) => self.log(
+                        LogKind::Warn,
+                        tf!("{} backup not saved: {}", ts(tweak.title()), e),
+                    ),
                 }
                 self.tweaks = tune::Tweak::ALL
                     .iter()

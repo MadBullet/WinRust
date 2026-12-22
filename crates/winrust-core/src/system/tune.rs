@@ -10,7 +10,10 @@
 use crate::error::Result;
 use crate::registry::{self, Root};
 use crate::restore::{RegistrySnapshot, RegistryValue, ServiceSnapshot};
-use crate::service::{ScManager, StartType, ACCESS_CHANGE_CONFIG, ACCESS_QUERY_CONFIG, ACCESS_QUERY_STATUS, ACCESS_STOP};
+use crate::service::{
+    ScManager, StartType, ACCESS_CHANGE_CONFIG, ACCESS_QUERY_CONFIG, ACCESS_QUERY_STATUS,
+    ACCESS_STOP,
+};
 
 /// A tweak the machine can apply.  The `id()` string is the stable key used
 /// in logs and in the backup sessions.
@@ -217,7 +220,9 @@ fn service_config(name: &str) -> (Option<u32>, bool) {
 fn raw_u32(previous: &Option<RegistryValue>) -> Option<u32> {
     let p = previous.as_ref()?;
     if p.data.len() >= 4 {
-        Some(u32::from_le_bytes([p.data[0], p.data[1], p.data[2], p.data[3]]))
+        Some(u32::from_le_bytes([
+            p.data[0], p.data[1], p.data[2], p.data[3],
+        ]))
     } else {
         None
     }
@@ -419,7 +424,10 @@ mod tests {
     fn delivery_optimization_target_is_hklm_lan_mode() {
         let (root, path, name, expected) = Tweak::DeliveryOptimization.registry_target().unwrap();
         assert_eq!(root, Root::LocalMachine);
-        assert_eq!(path, r"SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization");
+        assert_eq!(
+            path,
+            r"SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization"
+        );
         assert_eq!(name, "DODownloadMode");
         assert_eq!(expected, 1);
     }
