@@ -6,6 +6,7 @@
 
 pub mod gpu;
 pub mod privilege;
+pub mod privacy;
 pub mod process;
 pub mod service;
 pub mod system;

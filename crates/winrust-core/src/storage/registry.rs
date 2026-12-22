@@ -208,6 +208,35 @@ impl Key {
         }
     }
 
+    /// Write a value with an explicit type and raw bytes.
+    ///
+    /// The backup system re-creates values exactly as it captured them, so
+    /// it needs a writer that takes the type and payload as-is instead of
+    /// reconstructing `REG_SZ` from a `String`.  `None` means the default
+    /// value, which is written through a NULL name pointer.
+    pub fn set_value_raw(&self, name: Option<&str>, ty: u32, data: &[u8]) -> Result<()> {
+        let wname = name.map(str_to_wide);
+        let name_ptr = wname
+            .as_ref()
+            .map(|w| w.as_ptr())
+            .unwrap_or(std::ptr::null());
+        let rc = unsafe {
+            RegSetValueExW(
+                self.raw(),
+                name_ptr,
+                0,
+                ty,
+                data.as_ptr(),
+                data.len() as u32,
+            )
+        };
+        if rc == ERROR_SUCCESS {
+            Ok(())
+        } else {
+            Err(WinError::from_code(rc, "RegSetValueExW(raw)"))
+        }
+    }
+
     /// Arbitrary binary value (`REG_BINARY`), used for the `StartupApproved`
     /// enable/disable blobs that Task Manager writes.
     pub fn set_binary(&self, name: &str, data: &[u8]) -> Result<()> {

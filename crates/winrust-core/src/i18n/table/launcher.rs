@@ -264,4 +264,36 @@ pub static ENTRIES: &[(&str, &str)] = &[
     ("Access to the machine", "Доступ к компьютеру"),
     ("Unsaved work in open programs will be lost.", "Несохранённые данные в открытых программах будут потеряны."),
     ("Hibernation is not enabled on this PC", "Гибернация не включена на этом компьютере"),
+    // Privacy & telemetry
+    ("Privacy & telemetry", "Приватность и телеметрия"),
+    (
+        "Windows 11 collects diagnostic data in the background. Disabling it does not change what the OS offers — it only stops the upload.",
+        "Windows 11 в фоне собирает диагностические данные. Отключение не меняет работу системы — только прекращает отправку данных.",
+    ),
+    ("Telemetry: off", "Телеметрия: выключена"),
+    ("Telemetry: not disabled", "Телеметрия: не отключена"),
+    ("Disable Windows 11 telemetry", "Отключить телеметрию Windows 11"),
+    ("Restore telemetry", "Восстановить телеметрию"),
+    (
+        "Undo the latest telemetry change via its backup",
+        "Отменить последнее изменение телеметрии через его резервную копию",
+    ),
+    (
+        "Stops and disables DiagTrack and sets the Data Collection policy to never send",
+        "Останавливает DiagTrack и отключает службу, а политику Data Collection переводит в «никогда не отправлять»",
+    ),
+    (
+        "No recorded telemetry change found to undo",
+        "Записанных изменений телеметрии нет — нечего откатывать",
+    ),
+    ("Windows 11 telemetry disabled", "Телеметрия Windows 11 отключена"),
+    ("Telemetry restored", "Телеметрия восстановлена"),
+    ("Telemetry backup saved", "Резервная копия телеметрии сохранена"),
+    ("Telemetry backup not saved: {}", "Резервная копия телеметрии не сохранена: {}"),
+    ("Windows 11 telemetry is already off", "Телеметрия Windows 11 уже отключена"),
+    ("Telemetry needs administrator rights", "Для изменения телеметрии нужны права администратора"),
+    ("WinRust privacy & telemetry", "WinRust: приватность и телеметрия"),
+    ("WinRust telemetry off", "Отключение телеметрии WinRust"),
+    ("Telemetry restore failed: {}", "Ошибка восстановления телеметрии: {}"),
+    ("Telemetry: {}", "Телеметрия: {}"),
 ];

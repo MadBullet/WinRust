@@ -21,6 +21,7 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 use winrust_core::i18n::{self, Lang};
 use winrust_core::install::{self, Integration, TargetSpec};
+use winrust_core::privacy;
 use winrust_core::process;
 use winrust_core::restore;
 use winrust_core::service::{ScManager, ServiceState};
@@ -190,6 +191,17 @@ impl Component {
 // Per-component install state
 // ---------------------------------------------------------------------------
 
+/// Integration of a component whose state was never persisted: probe the
+/// live machine.  Only installed state, never the user's last choice, is
+/// seen.
+fn probe_integration(target: Option<&TargetSpec>) -> Integration {
+    match target {
+        Some(spec) if install::hijack_active(spec) => Integration::Hijack,
+        Some(spec) if install::replacement_active(spec) => Integration::Replace,
+        _ => Integration::Portable,
+    }
+}
+
 struct ComponentState {
     component: Component,
     path: Option<PathBuf>,
@@ -250,6 +262,10 @@ struct LauncherApp {
     show_backups: bool,
     /// Driver service registered?  Probed through the SCM.
     kernel_installed: bool,
+    /// Privacy tweak state, read live and re-polled every few seconds.
+    privacy: privacy::TelemetrySnapshot,
+    /// When the privacy tweak was last re-read.
+    last_privacy_scan: Instant,
     /// Last `winrust-driver status` line, if the driver answered.
     kernel_status: Option<String>,
     /// UI language; saved on change so every component follows.
@@ -296,14 +312,7 @@ impl LauncherApp {
                 // Persisted state wins; live registry probing is the fallback
                 // for installs made by an older launcher or by hand.
                 let integration = install::read_state(c.id())
-                    .or_else(|| match &target {
-                        Some(spec) if install::hijack_active(spec) => Some(Integration::Hijack),
-                        Some(spec) if install::replacement_active(spec) => {
-                            Some(Integration::Replace)
-                        }
-                        _ => None,
-                    })
-                    .unwrap_or(Integration::Portable);
+                    .unwrap_or_else(|| probe_integration(target.as_ref()));
                 ComponentState {
                     component: *c,
                     path,
@@ -347,6 +356,8 @@ impl LauncherApp {
             backup_scan_at: Instant::now(),
             show_backups: false,
             kernel_installed: kernel_service_installed(),
+            privacy: privacy::snapshot(),
+            last_privacy_scan: Instant::now(),
             kernel_status: None,
             lang: i18n::current(),
             appearance: i18n::settings::load(),
@@ -403,6 +414,10 @@ impl LauncherApp {
                 }
             }
             self.last_services = Instant::now();
+        }
+        if self.last_privacy_scan.elapsed() >= Duration::from_secs(5) {
+            self.privacy = privacy::snapshot();
+            self.last_privacy_scan = Instant::now();
         }
         if self.backup_scan_at.elapsed() >= Duration::from_secs(10) {
             self.backups = restore::list_sessions();
@@ -767,6 +782,144 @@ impl LauncherApp {
                 tf!("{}: uninstall failed — {}", c.title(), msg),
             );
             self.status = tf!("{}: uninstall failed", c.title());
+        }
+    }
+
+    /// Turn Windows 11 telemetry off: capture the machine exactly as it is,
+    /// apply the change, persist a backup session so the whole operation can
+    /// be undone from the backup list.
+    fn apply_telemetry(&mut self) {
+        if self.busy {
+            return;
+        }
+        if !self.user.privilege.may_modify_system() {
+            self.status = ts("Administrator rights are required").to_string();
+            self.log(LogKind::Error, ts("Telemetry needs administrator rights"));
+            return;
+        }
+        self.busy = true;
+
+        // Restore point: the same safety net as a component install.
+        let mut restore_sequence = None;
+        if self.make_restore_point {
+            let result = restore::create_restore_point(ts("WinRust privacy & telemetry"));
+            if result.created {
+                restore_sequence = Some(result.sequence);
+                let msg = tf!("System Restore point #{} created", result.sequence);
+                self.log(LogKind::Ok, msg.clone());
+                self.protection = Some(msg);
+            } else {
+                let msg = tf!("Restore point FAILED: {}", result.message);
+                self.log(LogKind::Warn, msg.clone());
+                self.protection = Some(msg);
+            }
+        }
+
+        let snap = privacy::snapshot();
+        if snap.is_off() {
+            let msg = ts("Windows 11 telemetry is already off");
+            self.log(LogKind::Info, msg);
+            self.busy = false;
+            return;
+        }
+
+        match privacy::apply() {
+            Ok(actions) => {
+                for a in &actions {
+                    self.log(LogKind::Ok, a.clone());
+                }
+                let label = ts("WinRust telemetry off");
+                match restore::backup_changes(
+                    label,
+                    snap.registry_snapshots(),
+                    snap.service_snapshots(),
+                    restore_sequence,
+                ) {
+                    Ok(session) => {
+                        self.backups.insert(0, session);
+                        self.log(LogKind::Ok, ts("Telemetry backup saved"));
+                    }
+                    Err(e) => self.log(LogKind::Warn, tf!("Telemetry backup not saved: {}", e)),
+                }
+                self.privacy = privacy::snapshot();
+                let msg = ts("Windows 11 telemetry disabled").to_string();
+                self.status = msg.clone();
+                self.log(LogKind::Ok, msg);
+            }
+            Err(e) => {
+                let msg = tf!("Telemetry: {}", e);
+                self.log(LogKind::Error, msg.clone());
+                self.status = msg;
+            }
+        }
+        self.busy = false;
+    }
+
+    /// Undo the latest telemetry change using the backup session that recorded
+    /// it — the machine no longer knows what it looked like before, only the
+    /// backup does.
+    fn restore_telemetry(&mut self) {
+        if self.busy {
+            return;
+        }
+        if !self.user.privilege.may_modify_system() {
+            self.status = ts("Administrator rights are required").to_string();
+            self.log(LogKind::Error, ts("Telemetry needs administrator rights"));
+            return;
+        }
+        self.busy = true;
+        let session = self
+            .backups
+            .iter()
+            .find(|s| {
+                s.registry
+                    .iter()
+                    .any(|r| r.path == privacy::POLICY_PATH)
+            })
+            .cloned();
+        match session {
+            Some(session) => match restore::restore_session(&session) {
+                Ok(log) => {
+                    for line in &log {
+                        self.log(LogKind::Ok, line.clone());
+                    }
+                    self.privacy = privacy::snapshot();
+                    self.status = ts("Telemetry restored").to_string();
+                }
+                Err(e) => {
+                    let msg = tf!("Telemetry restore failed: {}", e);
+                    self.log(LogKind::Error, msg.clone());
+                    self.status = msg;
+                }
+            },
+            None => {
+                let msg = ts("No recorded telemetry change found to undo");
+                self.status = msg.to_string();
+                self.log(LogKind::Warn, msg);
+            }
+        }
+        self.busy = false;
+    }
+
+    /// The modal restored a session: components whose replaced files are back
+    /// on disk are no longer "installed", so their persisted state does not
+    /// reflect reality anymore and is cleared.
+    fn refresh_components_after_backup(&mut self, session: &restore::BackupSession) {
+        for st in &mut self.components {
+            let in_session = session.entries.iter().any(|e| {
+                st.target
+                    .as_ref()
+                    .and_then(|t| t.system_path.as_ref())
+                    .map(|p| p == &e.original)
+                    .unwrap_or(false)
+            });
+            if !in_session {
+                continue;
+            }
+            let _ = install::clear_state(st.component.id());
+            st.integration = Integration::Portable;
+            st.last_backup = None;
+            st.installed_at = None;
         }
     }
 
@@ -1411,6 +1564,51 @@ impl LauncherApp {
             }
             ui.separator();
 
+            // ---- Privacy & telemetry -------------------------------------
+            ui.heading(ts("Privacy & telemetry"));
+            ui.label(
+                RichText::new(ts(
+                    "Windows 11 collects diagnostic data in the background. Disabling it does not change what the OS offers — it only stops the upload.",
+                ))
+                .small()
+                .weak(),
+            );
+            ui.add_space(4.0);
+            let elevated = self.user.privilege.may_modify_system();
+            let off = self.privacy.is_off();
+            if off {
+                ui.label(
+                    RichText::new(ts("Telemetry: off"))
+                        .small()
+                        .color(Color32::from_rgb(120, 220, 120)),
+                );
+                if ui
+                    .add_enabled(elevated && !self.busy, egui::Button::new(ts("Restore telemetry")))
+                    .on_hover_text(ts("Undo the latest telemetry change via its backup"))
+                    .clicked()
+                {
+                    self.restore_telemetry();
+                }
+            } else {
+                ui.label(RichText::new(ts("Telemetry: not disabled")).small().weak());
+                if ui
+                    .add_enabled(
+                        elevated && !self.busy,
+                        egui::Button::new(ts("Disable Windows 11 telemetry")),
+                    )
+                    .on_hover_text(ts(
+                        "Stops and disables DiagTrack and sets the Data Collection policy to never send",
+                    ))
+                    .clicked()
+                {
+                    self.apply_telemetry();
+                }
+            }
+            if !elevated {
+                ui.label(RichText::new(ts("Administrator rights are required")).small().weak());
+            }
+            ui.separator();
+
             // ---- Kernel driver -------------------------------------------
             ui.heading(ts("Kernel driver"));
             ui.label(
@@ -1684,11 +1882,43 @@ impl LauncherApp {
                                 .weak(),
                             );
                         }
+                        for reg in &session.registry {
+                            ui.label(
+                                RichText::new(format!(
+                                    "   reg: {}  ({})  {}",
+                                    reg.path,
+                                    reg.name.as_deref().unwrap_or("(default)"),
+                                    if reg.previous.is_some() {
+                                        "value captured"
+                                    } else {
+                                        "was absent"
+                                    }
+                                ))
+                                .small()
+                                .weak(),
+                            );
+                        }
+                        for svc in &session.services {
+                            ui.label(
+                                RichText::new(format!(
+                                    "   svc: {}  (start type captured: {:?})",
+                                    svc.name, svc.previous_start_type
+                                ))
+                                .small()
+                                .weak(),
+                            );
+                        }
+                        if session.entries.is_empty()
+                            && session.registry.is_empty()
+                            && session.services.is_empty()
+                        {
+                            ui.label(RichText::new("   (empty session)").small().weak());
+                        }
                         ui.separator();
                     }
                 });
                 ui.label(
-                    RichText::new("Restoring copies the saved files back and removes files that did not exist before.")
+                    RichText::new("Restoring copies the saved files back and removes files that did not exist before; registry values and service start types are reverted the same way.")
                         .small()
                         .weak(),
                 );
@@ -1703,6 +1933,11 @@ impl LauncherApp {
                     for line in log {
                         self.log(LogKind::Info, line);
                     }
+                    // The backup is a full undo of its own change: refresh the
+                    // privacy tweak, and clear the recorded state of any
+                    // component whose files it restored.
+                    self.privacy = privacy::snapshot();
+                    self.refresh_components_after_backup(&session);
                 }
                 Err(e) => self.log(LogKind::Error, format!("Restore failed: {e}")),
             }
