@@ -1,11 +1,112 @@
 exit=101
 [1m[92m    Updating[0m crates.io index
-[1m[91merror[0m: failed to select a version for `windows-sys`.
-    ... required by package `winrust-core v0.9.6 (D:\a\WinRust\WinRust\crates\winrust-core)`
-versions that meet the requirements `^0.59` are: 0.59.0
+[1m[92m     Locking[0m 339 packages to highest compatible versions
+[1m[92m      Adding[0m eframe v0.29.1 [1m[93m(available: v0.38.1)[0m
+[1m[92m      Adding[0m egui v0.29.1 [1m[93m(available: v0.38.1)[0m
+[1m[92m      Adding[0m egui_extras v0.29.1 [1m[93m(available: v0.38.1)[0m
+[1m[92m      Adding[0m thiserror v1.0.69 [1m[93m(available: v2.0.21)[0m
+[1m[92m      Adding[0m windows-sys v0.59.0 [1m[93m(available: v0.101.0)[0m
+[1m[92m Downloading[0m crates ...
+[1m[92m  Downloaded[0m serde_derive v1.0.230
+[1m[92m  Downloaded[0m windows-targets v0.52.6
+[1m[92m  Downloaded[0m itoa v1.0.19
+[1m[92m  Downloaded[0m thiserror-impl v1.0.69
+[1m[92m  Downloaded[0m quote v1.0.47
+[1m[92m  Downloaded[0m thiserror v1.0.69
+[1m[92m  Downloaded[0m zmij v1.0.23
+[1m[92m  Downloaded[0m unicode-ident v1.0.27
+[1m[92m  Downloaded[0m serde_core v1.0.230
+[1m[92m  Downloaded[0m proc-macro2 v1.0.107
+[1m[92m  Downloaded[0m log v0.4.35
+[1m[92m  Downloaded[0m serde v1.0.230
+[1m[92m  Downloaded[0m memchr v2.8.4
+[1m[92m  Downloaded[0m serde_json v1.0.157
+[1m[92m  Downloaded[0m syn v2.0.119
+[1m[92m  Downloaded[0m syn v3.0.10
+[1m[92m  Downloaded[0m windows_x86_64_msvc v0.52.6
+[1m[92m  Downloaded[0m windows-sys v0.59.0
+[1m[92m   Compiling[0m proc-macro2 v1.0.107
+[1m[92m   Compiling[0m quote v1.0.47
+[1m[92m   Compiling[0m unicode-ident v1.0.27
+[1m[92m   Compiling[0m windows_x86_64_msvc v0.52.6
+[1m[92m   Compiling[0m serde_core v1.0.230
+[1m[92m   Compiling[0m zmij v1.0.23
+[1m[92m   Compiling[0m thiserror v1.0.69
+[1m[92m   Compiling[0m serde_json v1.0.157
+[1m[92m   Compiling[0m serde v1.0.230
+[1m[92m   Compiling[0m windows-targets v0.52.6
+[1m[92m   Compiling[0m memchr v2.8.4
+[1m[92m   Compiling[0m itoa v1.0.19
+[1m[92m   Compiling[0m syn v2.0.119
+[1m[92m   Compiling[0m syn v3.0.10
+[1m[92m   Compiling[0m windows-sys v0.59.0
+[1m[92m   Compiling[0m log v0.4.35
+[1m[92m   Compiling[0m serde_derive v1.0.230
+[1m[92m   Compiling[0m thiserror-impl v1.0.69
+[1m[92m   Compiling[0m winrust-core v0.9.6 (D:\a\WinRust\WinRust\crates\winrust-core)
+[1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 42.57s
+[1m[92m     Running[0m unittests src\lib.rs (target\debug\build\winrust-core/f0a3c68b2c321725\out\winrust_core-f0a3c68b2c321725.exe)
 
-package `winrust-core` depends on `windows-sys` with feature `Win32_Printing_PrintSpooler` but `windows-sys` does not have that feature.
-help: available features: Wdk, Wdk_Devices, Wdk_Devices_Bluetooth, Wdk_Devices_HumanInterfaceDevice, Wdk_Foundation, Wdk_Graphics, Wdk_Graphics_Direct3D, Wdk_NetworkManagement, Wdk_NetworkManagement_Ndis, Wdk_NetworkManagement_WindowsFilteringPlatform, Wdk_Storage, Wdk_Storage_FileSystem, Wdk_Storage_FileSystem_Minifilters, Wdk_System, Wdk_System_IO, Wdk_System_Memory, Wdk_System_OfflineRegistry, Wdk_System_Registry, Wdk_System_SystemInformation, Wdk_System_SystemServices, Wdk_System_Threading, Win32, Win32_Data, Win32_Data_HtmlHelp, Win32_Data_RightsManagement, Win32_Devices, Win32_Devices_AllJoyn, Win32_Devices_BiometricFramework, Win32_Devices_Bluetooth, Win32_Devices_Communication, Win32_Devices_DeviceAndDriverInstallation, Win32_Devices_DeviceQuery, Win32_Devices_Display, Win32_Devices_Enumeration, Win32_Devices_Enumeration_Pnp, Win32_Devices_Fax, Win32_Devices_HumanInterfaceDevice, Win32_Devices_PortableDevices, Win32_Devices_Properties, Win32_Devices_Pwm, Win32_Devices_Sensors, Win32_Devices_SerialCommunication, Win32_Devices_Tapi, Win32_Devices_Usb, Win32_Devices_WebServicesOnDevices, Win32_Foundation, Win32_Gaming, Win32_Globalization, Win32_Graphics, Win32_Graphics_Dwm, Win32_Graphics_Gdi, Win32_Graphics_GdiPlus, Win32_Graphics_Hlsl, Win32_Graphics_OpenGL, Win32_Graphics_Printing, Win32_Graphics_Printing_PrintTicket, Win32_Management, Win32_Management_MobileDeviceManagementRegistration, Win32_Media, Win32_Media_Audio, Win32_Media_DxMediaObjects, Win32_Media_KernelStreaming, Win32_Media_Multimedia, Win32_Media_Streaming, Win32_Media_WindowsMediaFormat, Win32_NetworkManagement, Win32_NetworkManagement_Dhcp, Win32_NetworkManagement_Dns, Win32_NetworkManagement_InternetConnectionWizard, Win32_NetworkManagement_IpHelper, Win32_NetworkManagement_Multicast, Win32_NetworkManagement_Ndis, Win32_NetworkManagement_NetBios, Win32_NetworkManagement_NetManagement, Win32_NetworkManagement_NetShell, Win32_NetworkManagement_NetworkDiagnosticsFramework, Win32_NetworkManagement_P2P, Win32_NetworkManagement_QoS, Win32_NetworkManagement_Rras, Win32_NetworkManagement_Snmp, Win32_NetworkManagement_WNet, Win32_NetworkManagement_WebDav, Win32_NetworkManagement_WiFi, Win32_NetworkManagement_WindowsConnectionManager, Win32_NetworkManagement_WindowsFilteringPlatform, Win32_NetworkManagement_WindowsFirewall, Win32_NetworkManagement_WindowsNetworkVirtualization, Win32_Networking, Win32_Networking_ActiveDirectory, Win32_Networking_Clustering, Win32_Networking_HttpServer, Win32_Networking_Ldap, Win32_Networking_WebSocket, Win32_Networking_WinHttp, Win32_Networking_WinInet, Win32_Networking_WinSock, Win32_Networking_WindowsWebServices, Win32_Security, Win32_Security_AppLocker, Win32_Security_Authentication, Win32_Security_Authentication_Identity, Win32_Security_Authorization, Win32_Security_Credentials, Win32_Security_Cryptography, Win32_Security_Cryptography_Catalog, Win32_Security_Cryptography_Certificates, Win32_Security_Cryptography_Sip, Win32_Security_Cryptography_UI, Win32_Security_DiagnosticDataQuery, Win32_Security_DirectoryServices, Win32_Security_EnterpriseData, Win32_Security_ExtensibleAuthenticationProtocol, Win32_Security_Isolation, Win32_Security_LicenseProtection, Win32_Security_NetworkAccessProtection, Win32_Security_WinTrust, Win32_Security_WinWlx, Win32_Storage, Win32_Storage_Cabinets, Win32_Storage_CloudFilters, Win32_Storage_Compression, Win32_Storage_DistributedFileSystem, Win32_Storage_FileHistory, Win32_Storage_FileSystem, Win32_Storage_Imapi, Win32_Storage_IndexServer, Win32_Storage_InstallableFileSystems, Win32_Storage_IscsiDisc, Win32_Storage_Jet, Win32_Storage_Nvme, Win32_Storage_OfflineFiles, Win32_Storage_OperationRecorder, Win32_Storage_Packaging, Win32_Storage_Packaging_Appx, Win32_Storage_ProjectedFileSystem, Win32_Storage_StructuredStorage, Win32_Storage_Vhd, Win32_Storage_Xps, Win32_System, Win32_System_AddressBook, Win32_System_Antimalware, Win32_System_ApplicationInstallationAndServicing, Win32_System_ApplicationVerifier, Win32_System_ClrHosting, Win32_System_Com, Win32_System_Com_Marshal, Win32_System_Com_StructuredStorage, Win32_System_Com_Urlmon, Win32_System_ComponentServices, Win32_System_Console, Win32_System_CorrelationVector, Win32_System_DataExchange, Win32_System_DeploymentServices, Win32_System_DeveloperLicensing, Win32_System_Diagnostics, Win32_System_Diagnostics_Ceip, Win32_System_Diagnostics_Debug, Win32_System_Diagnostics_Debug_Extensions, Win32_System_Diagnostics_Etw, Win32_System_Diagnostics_ProcessSnapshotting, Win32_System_Diagnostics_ToolHelp, Win32_System_Diagnostics_TraceLogging, Win32_System_DistributedTransactionCoordinator, Win32_System_Environment, Win32_System_ErrorReporting, Win32_System_EventCollector, Win32_System_EventLog, Win32_System_EventNotificationService, Win32_System_GroupPolicy, Win32_System_HostCompute, Win32_System_HostComputeNetwork, Win32_System_HostComputeSystem, Win32_System_Hypervisor, Win32_System_IO, Win32_System_Iis, Win32_System_Ioctl, Win32_System_JobObjects, Win32_System_Js, Win32_System_Kernel, Win32_System_LibraryLoader, Win32_System_Mailslots, Win32_System_Mapi, Win32_System_Memory, Win32_System_Memory_NonVolatile, Win32_System_MessageQueuing, Win32_System_MixedReality, Win32_System_Ole, Win32_System_PasswordManagement, Win32_System_Performance, Win32_System_Performance_HardwareCounterProfiling, Win32_System_Pipes, Win32_System_Power, Win32_System_ProcessStatus, Win32_System_Recovery, Win32_System_Registry, Win32_System_RemoteDesktop, Win32_System_RemoteManagement, Win32_System_RestartManager, Win32_System_Restore, Win32_System_Rpc, Win32_System_Search, Win32_System_Search_Common, Win32_System_SecurityCenter, Win32_System_Services, Win32_System_SetupAndMigration, Win32_System_Shutdown, Win32_System_StationsAndDesktops, Win32_System_SubsystemForLinux, Win32_System_SystemInformation, Win32_System_SystemServices, Win32_System_Threading, Win32_System_Time, Win32_System_TpmBaseServices, Win32_System_UserAccessLogging, Win32_System_Variant, Win32_System_VirtualDosMachines, Win32_System_WindowsProgramming, Win32_System_Wmi, Win32_UI, Win32_UI_Accessibility, Win32_UI_ColorSystem, Win32_UI_Controls, Win32_UI_Controls_Dialogs, Win32_UI_HiDpi, Win32_UI_Input, Win32_UI_Input_Ime, Win32_UI_Input_KeyboardAndMouse, Win32_UI_Input_Pointer, Win32_UI_Input_Touch, Win32_UI_Input_XboxController, Win32_UI_InteractionContext, Win32_UI_Magnification, Win32_UI_Shell, Win32_UI_Shell_Common, Win32_UI_Shell_PropertiesSystem, Win32_UI_TabletPC, Win32_UI_TextServices, Win32_UI_WindowsAndMessaging, Win32_Web, Win32_Web_InternetExplorer, default, docs
+running 37 tests
+test i18n::settings::tests::alpha_follows_opacity_when_transparent ... ok
+test i18n::settings::tests::blur_requires_transparency ... ok
+test i18n::settings::tests::defaults_are_opaque ... ok
+test i18n::settings::tests::opacity_is_clamped ... ok
+test i18n::settings::tests::theme_round_trips_through_registry_values ... ok
+test i18n::shorten::tests::cyrillic_is_never_split ... ok
+test i18n::shorten::tests::emoji_survives ... ok
+test i18n::shorten::tests::head_is_char_safe ... ok
+test i18n::shorten::tests::short_strings_are_untouched ... ok
+test i18n::shorten::tests::wrap_keeps_all_words ... ok
+test i18n::tests::english_is_identity ... ok
+test i18n::tests::fill_replaces_in_order ... ok
+test i18n::tests::every_translation_has_the_same_placeholders ... ok
+test i18n::tests::russian_translates_known_and_keeps_unknown ... ok
+test storage::disk::tests::civil_dates ... ok
+test storage::disk::tests::extensions ... ok
+test storage::disk::tests::local_time_roundtrip ... ok
+test storage::disk::tests::size_formatting ... ok
+test i18n::tests::no_duplicate_source_strings ... FAILED
+test storage::fileassoc::tests::exe_names_are_tidied ... ok
+test storage::files::tests::deleting_a_missing_path_is_reported_not_panicked ... ok
+test storage::files::tests::files_keep_their_extension ... ok
+test devices::audio::tests::volume_round_trips ... ok
+test storage::restore::tests::legacy_manifest_loads_with_empty_state ... ok
+test storage::restore::tests::new_session_roundtrips ... ok
+test storage::files::tests::numbering_starts_at_two ... ok
+test storage::thumb::tests::a_null_window_has_no_thumbnail ... ok
+test system::tune::tests::delivery_optimization_target_is_hklm_lan_mode ... ok
+test system::tune::tests::every_tweak_has_a_distinct_identity ... ok
+test system::tune::tests::feed_has_an_hkcu_target ... ok
+test system::tune::tests::only_the_feed_needs_no_admin ... ok
+test system::tune::tests::services_are_named_once_each ... ok
+test system::tune::tests::telemetry_policy_target_is_hklm_and_matches_restore_semantics ... ok
+test wide::tests::roundtrip_ascii ... ok
+test wide::tests::roundtrip_cyrillic ... ok
+test wide::tests::stops_at_nul ... ok
+test storage::fileassoc::tests::slash_free_extensions_only ... ok
+
+failures:
+
+---- i18n::tests::no_duplicate_source_strings stdout ----
+
+thread 'i18n::tests::no_duplicate_source_strings' (8048) panicked at crates\winrust-core\src\i18n\mod.rs:283:17:
+duplicate translation key: Administrator rights are required
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 
 
-failed to select a version for `windows-sys` which could resolve this conflict
+failures:
+    i18n::tests::no_duplicate_source_strings
+
+test result: FAILED. 36 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+[1m[91merror[0m: test failed, to rerun pass `-p winrust-core --lib`
+[1m[92m   Doc-tests[0m winrust_core
+
+running 1 test
+test crates\winrust-core\src\i18n\shorten.rs - i18n::shorten (line 5) ... ignored
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1m[91merror[0m: 1 target failed:
+    `-p winrust-core --lib`
