@@ -3,148 +3,144 @@
 > From 0.9.3 on, every WinRust release is published in both languages:
 > English first, then Russian.
 
-Windows 10/11 system components rewritten in Rust. Release 0.9.6 restores the
-window switcher the shell took with it, and leaves the tree clean.
+Windows 10/11 system components rewritten in Rust. Release 0.10.0 gives the
+launcher a dedicated "Privacy & maintenance" page, and makes every tweak on it
+one backup session away from being undone.
 
-## 1. Alt+Tab
+## 1. A page of its own
 
-* **The switcher is back, and it is ours.** Windows keeps `Alt+Tab` inside
-  `explorer.exe`, so replacing the shell removed it: the chord did nothing at
-  all. It is a module of its own now.
-* **How it behaves.** Hold `Alt`, tap `Tab` - a panel lists every open window
-  with its picture, most recently used first. `Tab` walks the selection
-  forward, `Shift+Tab` walks it back, and releasing `Alt` raises the window you
-  stopped on. A card can also be clicked to switch straight to that window, and
-  `Esc` closes the panel without switching. The panel is only up while `Alt` is
-  held, exactly like the stock one.
-* **Why it is polled, not hooked.** `Alt+Tab` is a reserved shell chord: the
-  system takes it before any window receives a key event. The module reads the
-  key state with `GetAsyncKeyState`, the same way `Win+V` and `Win+I` already
-  work from a window that does not have the focus.
+* **Its own tab, not a section of one.** A dedicated header tab in the central
+  area - between **Components** and **Settings** - with its own heading and its
+  own cards. The banner stays on top; the tab bar is its own row underneath.
+* **One card per tweak.** Title, one-line description, live state (`Off` /
+  `Not disabled`) and a single button: apply, or restore when in effect. A
+  System Restore point is offered before an admin tweak applies - the same
+  safety net a component install gets.
+* **The Components page points at it** with a hint card instead of carrying a
+  telemetry section of its own.
+* **The state is re-read every five seconds**, so a card never shows a stale
+  "off" after a restore undoes it.
 
-## 2. The two things a switcher gets wrong
+## 2. The five tweaks
 
-* **The order.** `EnumWindows` hands windows back in z-order, *oldest first*,
-  so the front-most window arrives last. The list is reversed, which is what
-  makes one tap of `Tab` mean "go back where I was" instead of "go to the
-  window I have not touched in an hour".
-* **The press that opens the panel.** A single `Tab` down was doing two jobs:
-  it opened the panel *and* stepped the selection, so the first card the user
-  ever saw was already the second window. The opening press is consumed by the
-  opening itself.
+| Tweak | What it does | Admin? |
+| --- | --- | --- |
+| **Windows 11 telemetry** | `AllowTelemetry = 0` (HKLM policy) + `DiagTrack` stopped and disabled | yes |
+| **Ads & tips push** | `dmwappushservice` stopped and disabled | yes |
+| **Start menu feed** | `ShowNewsAndInterests = 0` under HKCU (per-user, no admin needed) | no |
+| **Print spooler** | `Spooler` stopped and disabled - **skipped when the machine has printers** | yes |
+| **Delivery Optimization** | `DODownloadMode = 1` (LAN mode) in the HKLM policy + `DoSvc` stopped and disabled | yes |
 
-## 3. Seeing the panel at all
+Two of them deserve the fine print:
 
-* **The shell window had to be lifted.** The desktop window is
-  `always_on_bottom` by design - it *is* the desktop, so a normal window would
-  hide the icons and the taskbar it hosts. A panel drawn in it would have been
-  covered by the very windows it switches between. For as long as the panel is
-  up the window is raised to `AlwaysOnTop`, and it drops back to
-  `AlwaysOnBottom` when the panel closes.
-* **Pictures are taken once, on open.** A live refresh was measured against its
-  cost: `PrintWindow` on every window in the list is more than a panel that
-  lives for half a second is worth. A window that disappears loses its entry in
-  the cache, so it cannot grow for the life of the shell.
+* **The spooler never stops behind a guess.** Before anything is written,
+  `EnumPrintersW` (level 4 - the registry-cached, RPC-free path) is consulted.
+  Any printer found, or an inconclusive answer, leaves the spooler running and
+  logs the reason. The pre-check happens *before* the restore point is made,
+  so no safety net is created for an operation that will never happen.
+* **Delivery Optimization is a LAN-mode switch, not a blanket kill.** The
+  `DODownloadMode = 1` policy only means anything together with the service:
+  both the policy and the `DoSvc` service are changed, and both are recorded in
+  the same backup session.
 
-## 4. Where the new state lives
+## 3. Every change is reversible
 
-| new in 0.9.6 | owner |
-| --- | --- |
-| the panel, the order and the selection | `alttab::AltTab` |
-| whether the shell window is currently raised | `AltTab::raised` |
-| the pictures of the candidate windows | `DesktopApp::thumbs`, shared with the taskbar |
+* **Backups capture registry values and service start types**, not just files.
+  A session modal shows what changed; restore re-creates or deletes each value
+  byte-for-byte and puts each service back on its original start type.
+  Sessions written before this release still load.
+* **Restoring a session restores the machine.** A restore that put files back
+  now clears the HKLM state recorded for every component the session touches,
+  so "installed" and the live machine cannot disagree.
+* **A tweak can be undone from its card too** - the "Restore ..." button finds
+  the newest session for that tweak and replays it.
 
-The panel's state is one value with verbs, not three loose fields: a selection
-without the panel is nothing, and an order without a selection cannot be
-walked. Four of the module's nine methods are private to it.
+## 4. What the old telemetry section became
+
+* The `privacy.rs` module is gone; `tune.rs` owns the whole tweak set - the
+  capture, the service stop/disable and the undo path are one code path.
+* i18n was rewritten along the way: no duplicate keys, no stale rows, and every
+  tweak string has a Russian translation.
+* **Startup items are deliberately untouched.** No bulk "disable all
+  autostart" - user startup items are managed individually in the task manager,
+  never from this page.
 
 ## 5. The rest of the tree
 
-* **A deslop pass over every crate, finding nothing to fix.** No file is over
-  2000 lines, no directory holds more than fifteen modules, and there are no
-  module cycles or three-node tangles anywhere in the workspace.
-* **The new module was held to the same rule.** It came out of the pass with
-  five of its nine methods public - more than the rest of the shell exposes
-  together. The ones that only serve the module's own panel are private now,
-  and the colour helpers became free functions instead of a trait with an empty
-  body, which is the shape the linter rejects.
-
-`cargo fmt --all`, `cargo build` and `cargo clippy` are clean on every crate;
-the release, build, fmt, clippy and test jobs are green on the tagged commit.
+* README documents the five tweaks and their admin requirements.
+* `cargo fmt --all`, `cargo build`, `cargo clippy`, `cargo test` and the
+  release build are green on the tagged commit (37 tests).
 
 ---
 
 > **Примечание о языке: ниже та же самая версия списка изменений на русском.**
 > Начиная с 0.9.3 заметки к каждому релизу WinRust публикуются на двух языках:
-> сначала английский, затем русский. Английская часть заканчивается
-> разделителем `---` выше.
+> сначала английский, затем русский. Английская часть заканчивается разделителем
+> `---` выше.
 
-Компоненты Windows 10/11, переписанные на Rust. Релиз 0.9.6 возвращает
-переключатель окон, который унесла с собой замена оболочки, и оставляет дерево
-чистым.
+Компоненты Windows 10/11, переписанные на Rust. Релиз 0.10.0 даёт лаунчеру
+отдельную страницу «Приватность и обслуживание», и любое изменение на ней делается
+обратимым через один набор резервных копий.
 
-## 1. Alt+Tab
+## 1. Своя страница
 
-* **Переключатель вернулся, и он наш.** Windows держит `Alt+Tab` внутри
-  `explorer.exe`, поэтому замена оболочки его убрала: сочетание не делало
-  ровно ничего. Теперь это отдельный модуль.
-* **Как он себя ведёт.** Зажмите `Alt`, нажмите `Tab` — появится панель со
-  всеми открытыми окнами и их снимками, последние использованные первыми.
-  `Tab` ведёт выделение вперёд, `Shift+Tab` назад, отпускание `Alt` поднимает
-  то окно, на котором вы остановились. По карточке можно щёлкнуть, чтобы
-  переключиться сразу на это окно, а `Esc` закрывает панель без переключения.
-  Панель видна только пока зажат `Alt` — ровно как штатная.
-* **Почему опрос, а не хук.** `Alt+Tab` — зарезервированное системное
-  сочетание: система забирает его раньше, чем какое-либо окно получит событие
-  клавиши. Модуль читает состояние клавиш через `GetAsyncKeyState` — так же,
-  как уже работают `Win+V` и `Win+I` из окна без фокуса.
+* **Своя вкладка, а не секция другой страницы.** Отдельная вкладка заголовка в центральной
+  области — между **Компонентами** и **Настройками** — со своим заголовком и своими
+  карточками. Баннер остаётся сверху; полоса вкладок занимает отдельную строку под ним.
+* **Одна карточка на пункт.** Заголовок, одна строка описания, живое состояние
+  (`Выкл.` / `Не отключено`) и одна кнопка: применить — или восстановить, когда
+  изменение в силе. Перед применением административного изменения предлагается
+  точка восстановления системы — та же страховка, что у установки компонента.
+* **Страница «Компоненты» указывает на неё** уведомляющей карточкой, а не несёт
+  свою секцию телеметрии.
+* **Состояние перечитывается каждые пять секунд**, поэтому карточка никогда не
+  показывает устаревшее «выключено» после отката.
 
-## 2. Две вещи, которые переключатель делает не так
+## 2. Пять пунктов
 
-* **Порядок.** `EnumWindows` возвращает окна в z-порядке, *старейшие первыми*,
-  поэтому переднее окно приходит последним. Список разворачивается — именно
-  это делает одно нажатие `Tab` означающим «верни меня туда, где я был», а не
-  «перейди к окну, которое я не трогал час».
-* **Нажатие, открывающее панель.** Одно нажатие `Tab` делало две работы:
-  открывало панель *и* сдвигало выделение, поэтому первая же увиденная
-  карточка была уже вторым окном. Нажатие, открывшее панель, поглощается
-  самим открытием.
+| Пункт | Что делает | Администратор? |
+| --- | --- | --- |
+| **Телеметрия Windows 11** | `AllowTelemetry = 0` (политика HKLM) + служба `DiagTrack` остановлена и отключена | да |
+| **Реклама и подсказки** | Служба `dmwappushservice` остановлена и отключена | да |
+| **Лента «Пуск»** | `ShowNewsAndInterests = 0` в HKCU (по пользователю, права администратора не нужны) | нет |
+| **Печатарский спулер** | Служба `Spooler` остановлена и отключена — **пропускается, если на системе есть принтеры** | да |
+| **Оптимизация доставки** | `DODownloadMode = 1` (режим LAN) в политике HKLM + служба `DoSvc` остановлена и отключена | да |
 
-## 3. Как эту панель вообще увидеть
+Из них два заслуживают мельчайших деталей:
 
-* **Окно оболочки пришлось поднять.** Окно рабочего стола по замыслу
-  `always_on_bottom` — это и *есть* рабочий стол, поэтому обычное окно скрыло
-  бы значки и панель задач, которые оно содержит. Панель, нарисованная в нём,
-  была бы закрыта теми самыми окнами, между которыми она переключает. Пока
-  панель видна, окно поднимается в `AlwaysOnTop`, а при её закрытии
-  возвращается в `AlwaysOnBottom`.
-* **Снимки делаются один раз, при открытии.** Живое обновление было сверено со
-  своей ценой: `PrintWindow` для каждого окна из списка — больше, чем стоит
-  панель, живущая полсекунды. Исчезнувшее окно теряет свою запись в кэше,
-  поэтому он не может расти всё время жизни оболочки.
+* **Спулер никогда не останавливается наобум.** Перед любым изменением вызывается
+  `EnumPrintersW` (уровень 4 — путь без RPC из кэша реестра). Найденный принтер либо
+  неоднозначный ответ оставляют спулер работающим, а причина пишется в журнал.
+  Проверка выполняется *до* создания точки восстановления — страховка никогда не
+  создаётся для операции, которая не произойдёт.
+* **Оптимизация доставки — это переключатель режима LAN, а не «выключить всё».**
+  Политика `DODownloadMode = 1` имеет смысл только вместе со службой:
+  и политика, и служба `DoSvc` изменяются, и обе записи попадают в одну сессию бэкапа.
 
-## 4. Где живёт новое состояние
+## 3. Каждое изменение обратимо
 
-| новое в 0.9.6 | владелец |
-| --- | --- |
-| панель, порядок и выделение | `alttab::AltTab` |
-| поднято ли сейчас окно оболочки | `AltTab::raised` |
-| снимки окон-кандидатов | `DesktopApp::thumbs`, общий с панелью задач |
+* **Резервные копии фиксируют значения реестра и типы запуска служб**, а не только
+  файлы. Модалка сессии показывает, что изменилось; восстановление заново создаёт
+  или удаляет каждое значение побайтно и возвращает каждую службу в исходный
+  тип запуска. Сессии, записанные до этого релиза, продолжают загружаться.
+* **Восстановление сессии — это восстановление системы.** Вернув файлы, откат
+  также очищает состояние HKLM, записанное для каждого компонента, затронутого
+  сессией — «установлено» и реальная система не могут расходиться.
+* **Пункт можно откатить и со своей карточки** — кнопка «Восстановить …» находит
+  самую свежую сессию для этого пункта и проигрывает её.
 
-Состояние панели — одно значение с глаголами, а не три отдельных поля:
-выделение без панели — ничто, а по порядку без выделения нельзя идти. Четыре
-из девяти методов модуля приватны для него.
+## 4. Чем старые секции телеметрии стали
+
+* Модуль `privacy.rs` удалён; `tune.rs` владеет всем набором — захват состояния,
+  остановка и отключение служб, путь отката — это один путь кода.
+* Интернационализация переписана попутно: нет дубликатов ключей, нет устаревших
+  строк, и у каждого строки пункта есть русский перевод.
+* **Автозагрузка намеренно не затрагивается.** Никакого массового «выключить весь
+  автозапуск» — программы автозагрузки пользователя управляются индивидуально в
+  диспетчере задач, никогда с этой страницы.
 
 ## 5. Остальное дерево
 
-* **Прогон deslop по всем крейтам, и чинить оказалось нечего.** Ни один файл
-  не длиннее 2000 строк, ни один каталог не держит больше пятнадцати модулей,
-  циклов и трёхузловых запутанностей по всему рабочему пространству нет.
-* **Новый модуль держали по тому же правилу.** Из прогона он вышел с пятью
-  публичными методами из девяти — больше, чем остальная оболочка выставляет
-  вместе. Те, что нужны только собственной панели модуля, стали приватными, а
-  цветовые хелперы стали свободными функциями вместо трейта с пустым телом —
-  именно эту форму линтер и отвергает.
-
-`cargo fmt --all`, `cargo build` и `cargo clippy` чисты на каждом крейте;
-задания release, build, fmt, clippy и test зелёные на отмеченном коммите.
+* README описывает пять пунктов и их требования к правам.
+* `cargo fmt --all`, `cargo build`, `cargo clippy`, `cargo test` и сборка
+  релиза зелёные на отмеченном коммите (37 тестов).
