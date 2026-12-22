@@ -1,1 +1,120 @@
-exit=0
+exit=1
+Diff in \\?\D:\a\WinRust\WinRust\crates\winrust-core\src\storage\restore.rs:288:
+ }
+ 
+ fn write_manifest(dir: &Path, session: &BackupSession) -> Result<()> {
+[31m-    let json =
+[0m[31m-        serde_json::to_string_pretty(session).map_err(|e| WinError::Other(e.to_string()))?;
+[0m[32m+    let json = serde_json::to_string_pretty(session).map_err(|e| WinError::Other(e.to_string()))?;
+[0m     std::fs::write(dir.join("session.json"), json)
+         .map_err(|e| WinError::Other(format!("write manifest: {e}")))?;
+     Ok(())
+Diff in \\?\D:\a\WinRust\WinRust\crates\winrust-core\src\storage\restore.rs:329:
+ 
+ /// Re-create one captured registry value, or delete it when it did not exist.
+ fn restore_registry_entry(entry: &RegistrySnapshot) -> Vec<String> {
+[31m-    let describe = format!("{}  ({})", entry.path, entry.name.as_deref().unwrap_or("<default>"));
+[0m[32m+    let describe = format!(
+[0m[32m+        "{}  ({})",
+[0m[32m+        entry.path,
+[0m[32m+        entry.name.as_deref().unwrap_or("<default>")
+[0m[32m+    );
+[0m     let root = match entry.root.to_uppercase().as_str() {
+         "HKCU" => Root::CurrentUser,
+         _ => Root::LocalMachine,
+Diff in \\?\D:\a\WinRust\WinRust\crates\winrust-core\src\storage\restore.rs:337:
+     let Some(name) = entry.name.as_deref() else {
+         // The default value is only restorable through raw handles; the saved
+         // sessions we produce never touch it, so say so instead of guessing.
+[31m-        return vec![format!("FAILED {describe}: cannot restore the default value")];
+[0m[32m+        return vec![format!(
+[0m[32m+            "FAILED {describe}: cannot restore the default value"
+[0m[32m+        )];
+[0m     };
+     match &entry.previous {
+         Some(prev) => match registry::open_for_write(root, &entry.path) {
+Diff in \\?\D:\a\WinRust\WinRust\crates\winrust-core\src\storage\restore.rs:360:
+             }
+             match registry::delete_value(root, &entry.path, name) {
+                 Ok(()) => {
+[31m-                    vec![format!("deleted registry value {describe} (did not exist before)")]
+[0m[32m+                    vec![format!(
+[0m[32m+                        "deleted registry value {describe} (did not exist before)"
+[0m[32m+                    )]
+[0m                 }
+                 Err(e) => vec![format!("FAILED registry value {describe}: {e}")],
+             }
+Diff in \\?\D:\a\WinRust\WinRust\crates\winrust-core\src\storage\restore.rs:371:
+ /// Re-apply one captured service start type.
+ fn restore_service_snapshot(snap: &ServiceSnapshot) -> Vec<String> {
+     let Some(raw) = snap.previous_start_type else {
+[31m-        return vec![format!("service {}: absent at capture, nothing to restore", snap.name)];
+[0m[32m+        return vec![format!(
+[0m[32m+            "service {}: absent at capture, nothing to restore",
+[0m[32m+            snap.name
+[0m[32m+        )];
+[0m     };
+     let start = StartType::from_raw(raw, snap.previous_delayed);
+     let Ok(scm) = ScManager::connect() else {
+Diff in \\?\D:\a\WinRust\WinRust\crates\winrust-core\src\storage\restore.rs:378:
+[31m-        return vec![format!("FAILED service {}: could not connect to the SCM", snap.name)];
+[0m[32m+        return vec![format!(
+[0m[32m+            "FAILED service {}: could not connect to the SCM",
+[0m[32m+            snap.name
+[0m[32m+        )];
+[0m     };
+     let Ok(svc) = scm.open_service(&snap.name, ACCESS_CHANGE_CONFIG) else {
+         return vec![format!(
+Diff in \\?\D:\a\WinRust\WinRust\crates\winrust-core\src\storage\restore.rs:384:
+         )];
+     };
+     match svc.set_start_type(start, None) {
+[31m-        Ok(()) => vec![format!("service {}: start type restored ({})", snap.name, start.label())],
+[0m[32m+        Ok(()) => vec![format!(
+[0m[32m+            "service {}: start type restored ({})",
+[0m[32m+            snap.name,
+[0m[32m+            start.label()
+[0m[32m+        )],
+[0m         Err(e) => vec![format!("FAILED service {}: {e}", snap.name)],
+     }
+ }
+Diff in \\?\D:\a\WinRust\WinRust\crates\winrust-core\src\system\mod.rs:5:
+ //! each keeps its own file and its own public path.
+ 
+ pub mod gpu;
+[31m-pub mod privilege;
+[0m pub mod privacy;
+[32m+pub mod privilege;
+[0m pub mod process;
+ pub mod service;
+ pub mod system;
+Diff in \\?\D:\a\WinRust\WinRust\crates\winrust-core\src\system\privacy.rs:127:
+                         config_svc.set_start_type(StartType::Disabled, None)?;
+                         actions.push(format!("{DIAGTRACK}: stopped and disabled"));
+                     }
+[31m-                    Err(e) => actions.push(format!(
+[0m[31m-                        "{DIAGTRACK}: start type not changed ({e})"
+[0m[31m-                    )),
+[0m[32m+                    Err(e) => actions.push(format!("{DIAGTRACK}: start type not changed ({e})")),
+[0m                 }
+             }
+[31m-            Err(e) => actions.push(format!(
+[0m[31m-                "{DIAGTRACK}: not found or not configurable ({e})"
+[0m[31m-            )),
+[0m[32m+            Err(e) => actions.push(format!("{DIAGTRACK}: not found or not configurable ({e})")),
+[0m         },
+         Err(e) => actions.push(format!("{DIAGTRACK}: SCM unavailable ({e})")),
+     }
+Diff in \\?\D:\a\WinRust\WinRust\crates\winrust-launcher\src\main.rs:871:
+         let session = self
+             .backups
+             .iter()
+[31m-            .find(|s| {
+[0m[31m-                s.registry
+[0m[31m-                    .iter()
+[0m[31m-                    .any(|r| r.path == privacy::POLICY_PATH)
+[0m[31m-            })
+[0m[32m+            .find(|s| s.registry.iter().any(|r| r.path == privacy::POLICY_PATH))
+[0m             .cloned();
+         match session {
+             Some(session) => match restore::restore_session(&session) {
