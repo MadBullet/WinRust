@@ -496,6 +496,6 @@ mod tests {
         assert_eq!(back.registry.len(), 1);
         assert_eq!(back.services[0].previous_start_type, Some(2));
         assert!(back.services[0].previous_delayed);
-        assert_eq!(back.registry[0].previous.unwrap().data.len(), 4);
+        assert_eq!(back.registry[0].previous.as_ref().unwrap().data.len(), 4);
     }
 }
