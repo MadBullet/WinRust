@@ -288,8 +288,7 @@ pub fn backup_changes(
 }
 
 fn write_manifest(dir: &Path, session: &BackupSession) -> Result<()> {
-    let json =
-        serde_json::to_string_pretty(session).map_err(|e| WinError::Other(e.to_string()))?;
+    let json = serde_json::to_string_pretty(session).map_err(|e| WinError::Other(e.to_string()))?;
     std::fs::write(dir.join("session.json"), json)
         .map_err(|e| WinError::Other(format!("write manifest: {e}")))?;
     Ok(())
@@ -329,7 +328,11 @@ pub fn restore_session(session: &BackupSession) -> Result<Vec<String>> {
 
 /// Re-create one captured registry value, or delete it when it did not exist.
 fn restore_registry_entry(entry: &RegistrySnapshot) -> Vec<String> {
-    let describe = format!("{}  ({})", entry.path, entry.name.as_deref().unwrap_or("<default>"));
+    let describe = format!(
+        "{}  ({})",
+        entry.path,
+        entry.name.as_deref().unwrap_or("<default>")
+    );
     let root = match entry.root.to_uppercase().as_str() {
         "HKCU" => Root::CurrentUser,
         _ => Root::LocalMachine,
@@ -337,7 +340,9 @@ fn restore_registry_entry(entry: &RegistrySnapshot) -> Vec<String> {
     let Some(name) = entry.name.as_deref() else {
         // The default value is only restorable through raw handles; the saved
         // sessions we produce never touch it, so say so instead of guessing.
-        return vec![format!("FAILED {describe}: cannot restore the default value")];
+        return vec![format!(
+            "FAILED {describe}: cannot restore the default value"
+        )];
     };
     match &entry.previous {
         Some(prev) => match registry::open_for_write(root, &entry.path) {
@@ -360,7 +365,9 @@ fn restore_registry_entry(entry: &RegistrySnapshot) -> Vec<String> {
             }
             match registry::delete_value(root, &entry.path, name) {
                 Ok(()) => {
-                    vec![format!("deleted registry value {describe} (did not exist before)")]
+                    vec![format!(
+                        "deleted registry value {describe} (did not exist before)"
+                    )]
                 }
                 Err(e) => vec![format!("FAILED registry value {describe}: {e}")],
             }
@@ -371,11 +378,17 @@ fn restore_registry_entry(entry: &RegistrySnapshot) -> Vec<String> {
 /// Re-apply one captured service start type.
 fn restore_service_snapshot(snap: &ServiceSnapshot) -> Vec<String> {
     let Some(raw) = snap.previous_start_type else {
-        return vec![format!("service {}: absent at capture, nothing to restore", snap.name)];
+        return vec![format!(
+            "service {}: absent at capture, nothing to restore",
+            snap.name
+        )];
     };
     let start = StartType::from_raw(raw, snap.previous_delayed);
     let Ok(scm) = ScManager::connect() else {
-        return vec![format!("FAILED service {}: could not connect to the SCM", snap.name)];
+        return vec![format!(
+            "FAILED service {}: could not connect to the SCM",
+            snap.name
+        )];
     };
     let Ok(svc) = scm.open_service(&snap.name, ACCESS_CHANGE_CONFIG) else {
         return vec![format!(
@@ -384,7 +397,11 @@ fn restore_service_snapshot(snap: &ServiceSnapshot) -> Vec<String> {
         )];
     };
     match svc.set_start_type(start, None) {
-        Ok(()) => vec![format!("service {}: start type restored ({})", snap.name, start.label())],
+        Ok(()) => vec![format!(
+            "service {}: start type restored ({})",
+            snap.name,
+            start.label()
+        )],
         Err(e) => vec![format!("FAILED service {}: {e}", snap.name)],
     }
 }

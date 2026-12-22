@@ -127,14 +127,10 @@ pub fn apply() -> crate::error::Result<Vec<String>> {
                         config_svc.set_start_type(StartType::Disabled, None)?;
                         actions.push(format!("{DIAGTRACK}: stopped and disabled"));
                     }
-                    Err(e) => actions.push(format!(
-                        "{DIAGTRACK}: start type not changed ({e})"
-                    )),
+                    Err(e) => actions.push(format!("{DIAGTRACK}: start type not changed ({e})")),
                 }
             }
-            Err(e) => actions.push(format!(
-                "{DIAGTRACK}: not found or not configurable ({e})"
-            )),
+            Err(e) => actions.push(format!("{DIAGTRACK}: not found or not configurable ({e})")),
         },
         Err(e) => actions.push(format!("{DIAGTRACK}: SCM unavailable ({e})")),
     }

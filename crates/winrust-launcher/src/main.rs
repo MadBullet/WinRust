@@ -871,11 +871,7 @@ impl LauncherApp {
         let session = self
             .backups
             .iter()
-            .find(|s| {
-                s.registry
-                    .iter()
-                    .any(|r| r.path == privacy::POLICY_PATH)
-            })
+            .find(|s| s.registry.iter().any(|r| r.path == privacy::POLICY_PATH))
             .cloned();
         match session {
             Some(session) => match restore::restore_session(&session) {
