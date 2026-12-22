@@ -7,28 +7,28 @@ exit=101
 [1m[92m    Checking[0m smallvec v1.16.7
 [1m[92m    Checking[0m yoke v0.8.4
 [1m[92m    Checking[0m windows_x86_64_msvc v0.52.6
-[1m[92m    Checking[0m windows-link v0.2.1
 [1m[92m    Checking[0m simd-adler32 v0.3.10
+[1m[92m    Checking[0m windows-link v0.2.1
 [1m[92m    Checking[0m windows-targets v0.52.6
 [1m[92m    Checking[0m zerovec v0.11.9
-[1m[92m    Checking[0m once_cell v1.21.4
 [1m[92m    Checking[0m adler2 v2.0.1
-[1m[92m    Checking[0m writeable v0.6.4
+[1m[92m    Checking[0m once_cell v1.21.4
 [1m[92m    Checking[0m litemap v0.8.3
+[1m[92m    Checking[0m writeable v0.6.4
 [1m[92m    Checking[0m utf_types v1.0.0
 [1m[92m    Checking[0m miniz_oxide v0.9.1
 [1m[92m    Checking[0m crc32fast v1.5.6
-[1m[92m    Checking[0m zerotrie v0.2.5
 [1m[92m    Checking[0m utf8_iter v1.1.0
+[1m[92m    Checking[0m zerotrie v0.2.5
 [1m[92m    Checking[0m memchr v2.8.4
 [1m[92m    Checking[0m tinystr v0.8.5
 [1m[92m    Checking[0m potential_utf v0.1.6
 [1m[92m    Checking[0m flate2 v1.1.11
-[1m[92m    Checking[0m icu_collections v2.4.0
 [1m[92m    Checking[0m icu_locale_core v2.4.0
+[1m[92m    Checking[0m icu_collections v2.4.0
+[1m[92m    Checking[0m serde_core v1.0.230
 [1m[92m    Checking[0m icu_properties_data v2.4.0
 [1m[92m    Checking[0m icu_normalizer_data v2.4.0
-[1m[92m    Checking[0m serde_core v1.0.230
 [1m[92m    Checking[0m ttf-parser v0.25.1
 [1m[92m    Checking[0m scopeguard v1.2.0
 [1m[92m    Checking[0m lock_api v0.4.14
@@ -40,39 +40,39 @@ exit=101
 [1m[92m    Checking[0m owned_ttf_parser v0.25.3
 [1m[92m    Checking[0m emath v0.29.1
 [1m[92m    Checking[0m ab_glyph_rasterizer v0.1.10
-[1m[92m    Checking[0m ecolor v0.29.1
-[1m[92m    Checking[0m idna_adapter v1.2.2
 [1m[92m    Checking[0m ab_glyph v0.2.33
+[1m[92m    Checking[0m idna_adapter v1.2.2
 [1m[92m    Checking[0m serde v1.0.230
+[1m[92m    Checking[0m ecolor v0.29.1
 [1m[92m    Checking[0m parking_lot v0.12.5
-[1m[92m    Checking[0m epaint_default_fonts v0.29.1
-[1m[92m    Checking[0m percent-encoding v2.3.2
-[1m[92m    Checking[0m bitflags v2.13.2
 [1m[92m    Checking[0m nohash-hasher v0.2.0
+[1m[92m    Checking[0m percent-encoding v2.3.2
+[1m[92m    Checking[0m epaint_default_fonts v0.29.1
+[1m[92m    Checking[0m bitflags v2.13.2
 [1m[92m    Checking[0m form_urlencoded v1.2.3
 [1m[92m    Checking[0m idna v1.1.0
 [1m[92m    Checking[0m zmij v1.0.23
 [1m[92m    Checking[0m miniz_oxide v0.8.9
 [1m[92m    Checking[0m fdeflate v0.3.7
-[1m[92m    Checking[0m raw-window-handle v0.6.2
 [1m[92m    Checking[0m windows-link v0.101.0
 [1m[92m    Checking[0m itoa v1.0.19
-[1m[92m    Checking[0m url v2.5.9
-[1m[92m    Checking[0m windows-sys v0.101.0
+[1m[92m    Checking[0m raw-window-handle v0.6.2
 [1m[92m    Checking[0m serde_json v1.0.157
+[1m[92m    Checking[0m windows-sys v0.101.0
+[1m[92m    Checking[0m url v2.5.9
 [1m[92m    Checking[0m thiserror v1.0.69
 [1m[92m    Checking[0m aho-corasick v1.1.5
-[1m[92m    Checking[0m windows-sys v0.52.0
 [1m[92m    Checking[0m windows-sys v0.59.0
+[1m[92m    Checking[0m windows-sys v0.52.0
 [1m[92m    Checking[0m regex-syntax v0.8.12
 [1m[92m    Checking[0m ahash v0.8.17
 [1m[92m    Checking[0m epaint v0.29.1
 [1m[92m    Checking[0m regex-automata v0.4.19
 [1m[92m    Checking[0m egui v0.29.1
 [1m[92m    Checking[0m pin-project-lite v0.2.19
-[1m[92m    Checking[0m anstyle v1.0.15
 [1m[92m    Checking[0m tracing-core v0.1.37
 [1m[92m    Checking[0m utf8parse v0.2.2
+[1m[92m    Checking[0m anstyle v1.0.15
 [1m[92m    Checking[0m once_cell_polyfill v1.70.2
 [1m[92m    Checking[0m anstyle-wincon v3.0.12
 [1m[92m    Checking[0m anstyle-parse v1.0.1
@@ -80,47 +80,45 @@ exit=101
 [1m[92m    Checking[0m num-traits v0.2.19
 [1m[92m    Checking[0m regex v1.13.2
 [1m[92m    Checking[0m anstyle-query v1.1.6
-[1m[92m    Checking[0m smol_str v0.2.2
-[1m[92m    Checking[0m color_quant v1.1.0
-[1m[92m    Checking[0m unicode-segmentation v1.14.0
-[1m[92m    Checking[0m is_terminal_polyfill v1.70.2
 [1m[92m    Checking[0m weezl v0.1.12
+[1m[92m    Checking[0m zeroize v1.9.2
+[1m[92m    Checking[0m arrayvec v0.7.9
+[1m[92m    Checking[0m color_quant v1.1.0
+[1m[92m    Checking[0m is_terminal_polyfill v1.70.2
+[1m[92m    Checking[0m unicode-segmentation v1.14.0
+[1m[92m    Checking[0m colorchoice v1.0.6
+[1m[92m    Checking[0m error-code v3.4.0
+[1m[92m    Checking[0m pxfm v0.2.2
 [1m[92m    Checking[0m jiff-core v1.1.1
 [1m[92m    Checking[0m cursor-icon v1.2.0
 [1m[92m    Checking[0m dpi v0.1.2
 [1m[92m    Checking[0m float-cmp v0.9.0
-[1m[92m    Checking[0m pxfm v0.2.2
-[1m[92m    Checking[0m zeroize v1.9.2
-[1m[92m    Checking[0m error-code v3.4.0
-[1m[92m    Checking[0m arrayvec v0.7.9
-[1m[92m    Checking[0m colorchoice v1.0.6
-[1m[92m    Checking[0m anstream v1.0.1
-[1m[92m    Checking[0m clipboard-win v5.5.0
-[1m[92m    Checking[0m jiff v1.1.1
-[1m[92m    Checking[0m rustls-pki-types v1.16.0
+[1m[92m    Checking[0m smol_str v0.2.2
 [1m[92m    Checking[0m winit v0.30.13
+[1m[92m    Checking[0m jiff v1.1.1
 [1m[92m    Checking[0m moxcms v0.8.2
 [1m[92m    Checking[0m strict-num v0.1.1
+[1m[92m    Checking[0m clipboard-win v5.5.0
+[1m[92m    Checking[0m anstream v1.0.1
 [1m[92m    Checking[0m gif v0.14.2
+[1m[92m    Checking[0m rustls-pki-types v1.16.0
 [1m[92m    Checking[0m env_filter v2.1.0
-[1m[92m    Checking[0m glutin_wgl_sys v0.6.1
 [1m[92m    Checking[0m glutin_egl_sys v0.7.1
+[1m[92m    Checking[0m glutin_wgl_sys v0.6.1
 [1m[92m    Checking[0m png v0.18.1
-[1m[92m    Checking[0m windows-sys v0.61.2
 [1m[92m    Checking[0m libloading v0.8.9
-[1m[92m    Checking[0m arrayref v0.3.9
+[1m[92m    Checking[0m windows-sys v0.61.2
 [1m[92m    Checking[0m winrust-core v0.10.0 (D:\a\WinRust\WinRust\crates\winrust-core)
+[1m[92m    Checking[0m arrayref v0.3.9
 [1m[92m    Checking[0m byteorder-lite v0.1.0
 [1m[92m    Checking[0m tiny-skia-path v0.11.4
 [1m[92m    Checking[0m image v0.25.10
 [1m[92m    Checking[0m glutin v0.32.3
+[1m[92m    Checking[0m env_logger v0.11.13
 [1m[92m    Checking[0m arboard v3.7.0
 [1m[92m    Checking[0m memoffset v0.9.1
-[1m[92m    Checking[0m env_logger v0.11.13
 [1m[92m    Checking[0m kurbo v0.9.5
 [1m[92m    Checking[0m webbrowser v1.2.8
-[1m[92m    Checking[0m getrandom v0.2.17
-[1m[92m   Compiling[0m unicase v2.10.0
 [1m[93mwarning[0m[1m[97m: doc list item overindented[0m
   [1m[96m--> [0mcrates\winrust-core\src\lib.rs:13:5
    [1m[96m|[0m
@@ -154,6 +152,12 @@ exit=101
    [1m[96m|[0m
    [1m[96m= [0m[1m[97mhelp[0m: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#doc_overindented_list_items
 
+[1m[92m    Checking[0m getrandom v0.2.17
+[1m[92m    Checking[0m untrusted v0.9.0
+[1m[92m    Checking[0m web-time v1.1.0
+[1m[92m   Compiling[0m unicase v2.10.0
+[1m[92m    Checking[0m siphasher v0.3.11
+[1m[92m    Checking[0m glow v0.14.2
 [1m[93mwarning[0m[1m[97m: name `PROPERTYKEY` contains a capitalized acronym[0m
    [1m[96m--> [0mcrates\winrust-core\src\devices\audio.rs:217:8
     [1m[96m|[0m
@@ -171,8 +175,9 @@ exit=101
     [1m[96m|[0m
     [1m[96m= [0m[1m[97mhelp[0m: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#upper_case_acronyms
 
-[1m[92m    Checking[0m untrusted v0.9.0
-[1m[92m    Checking[0m web-time v1.1.0
+[1m[92m   Compiling[0m phf_shared v0.11.3
+[1m[92m    Checking[0m svgtypes v0.13.0
+[1m[92m    Checking[0m egui-winit v0.29.1
 [1m[93mwarning[0m[1m[97m: module has the same name as its containing module[0m
  [1m[96m--> [0mcrates\winrust-core\src\shell\mod.rs:9:1
   [1m[96m|[0m
@@ -182,7 +187,6 @@ exit=101
   [1m[96m= [0m[1m[97mhelp[0m: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#module_inception
   [1m[96m= [0m[1m[97mnote[0m: `#[warn(clippy::module_inception)]` on by default
 
-[1m[92m    Checking[0m glow v0.14.2
 [1m[93mwarning[0m[1m[97m: casting to the same type is unnecessary (`u32` -> `u32`)[0m
   [1m[96m--> [0mcrates\winrust-core\src\shell\window.rs:43:26
    [1m[96m|[0m
@@ -200,7 +204,6 @@ exit=101
    [1m[96m|[0m
    [1m[96m= [0m[1m[97mhelp[0m: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#unnecessary_cast
 
-[1m[92m    Checking[0m siphasher v0.3.11
 [1m[93mwarning[0m[1m[97m: consider using `sort_by_key`[0m
   [1m[96m--> [0mcrates\winrust-core\src\storage\fileassoc.rs:56:5
    [1m[96m|[0m
@@ -228,8 +231,6 @@ exit=101
 [1m[96m210[0m [92m+ [0m    out.[92msort_by_key(|a| a.name.to_lowercase())[0m;
     [1m[96m|[0m
 
-[1m[92m    Checking[0m ring v0.17.14
-[1m[92m    Checking[0m svgtypes v0.13.0
 [1m[93mwarning[0m[1m[97m: module has the same name as its containing module[0m
   [1m[96m--> [0mcrates\winrust-core\src\system\mod.rs:11:1
    [1m[96m|[0m
@@ -238,34 +239,33 @@ exit=101
    [1m[96m|[0m
    [1m[96m= [0m[1m[97mhelp[0m: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#module_inception
 
-[1m[93mwarning[0m: `winrust-core` (lib) generated 12 warnings (run `cargo clippy --fix --lib -p winrust-core -- ` to apply 4 suggestions)
-[1m[92m    Checking[0m egui-winit v0.29.1
-[1m[92m   Compiling[0m phf_shared v0.11.3
+[1m[92m    Checking[0m ring v0.17.14
 [1m[92m    Checking[0m glutin-winit v0.5.0
 [1m[92m    Checking[0m winapi v0.3.9
+[1m[93mwarning[0m: `winrust-core` (lib) generated 12 warnings (run `cargo clippy --fix --lib -p winrust-core -- ` to apply 4 suggestions)
 [1m[92m    Checking[0m rctree v0.5.0
 [1m[92m    Checking[0m static_assertions v1.1.0
 [1m[92m    Checking[0m usvg-tree v0.37.0
-[1m[92m   Compiling[0m phf v0.11.3
 [1m[92m    Checking[0m winrust-ui v0.10.0 (D:\a\WinRust\WinRust\crates\winrust-ui)
-[1m[92m    Checking[0m egui_glow v0.29.1
-[1m[92m    Checking[0m rustls-webpki v0.103.17
+[1m[92m   Compiling[0m phf v0.11.3
 [1m[92m    Checking[0m webpki-roots v1.0.12
 [1m[92m    Checking[0m simplecss v0.2.2
-[1m[92m    Checking[0m subtle v2.6.1
+[1m[92m    Checking[0m egui_glow v0.29.1
 [1m[92m    Checking[0m bitflags v1.3.2
-[1m[92m    Checking[0m roxmltree v0.19.0
 [1m[92m    Checking[0m data-url v0.3.2
+[1m[92m    Checking[0m rustls-webpki v0.103.17
 [1m[92m    Checking[0m imagesize v0.12.0
-[1m[92m    Checking[0m rustls v0.23.49
+[1m[92m    Checking[0m subtle v2.6.1
+[1m[92m    Checking[0m roxmltree v0.19.0
 [1m[92m    Checking[0m png v0.17.16
-[1m[92m    Checking[0m usvg-parser v0.37.0
 [1m[92m    Checking[0m eframe v0.29.1
+[1m[92m    Checking[0m rustls v0.23.49
+[1m[92m    Checking[0m usvg-parser v0.37.0
 [1m[92m    Checking[0m webpki-roots v0.26.11
 [1m[92m   Compiling[0m mime_guess2 v2.3.1
+[1m[92m    Checking[0m xmlwriter v0.1.0
 [1m[92m    Checking[0m base64 v0.22.1
 [1m[92m    Checking[0m base64 v0.21.7
-[1m[92m    Checking[0m xmlwriter v0.1.0
 [1m[92m    Checking[0m pico-args v0.5.0
 [1m[92m    Checking[0m tiny-skia v0.11.4
 [1m[92m    Checking[0m rgb v0.8.53
@@ -298,9 +298,9 @@ exit=101
 [1m[96m1250[0m [92m~ [0m                        }
      [1m[96m|[0m
 
-[1m[93mwarning[0m: `winrust-launcher` (bin "WinRust") generated 1 warning (run `cargo clippy --fix --bin "WinRust" -p winrust-launcher -- ` to apply 1 suggestion)
-[1m[92m    Checking[0m winrust-desktop v0.10.0 (D:\a\WinRust\WinRust\crates\winrust-desktop)
 [1m[92m    Checking[0m resvg v0.37.0
+[1m[93mwarning[0m: `winrust-launcher` (bin "WinRust" test) generated 1 warning (run `cargo clippy --fix --bin "WinRust" -p winrust-launcher --tests -- ` to apply 1 suggestion)
+[1m[92m    Checking[0m winrust-desktop v0.10.0 (D:\a\WinRust\WinRust\crates\winrust-desktop)
 [1m[93mwarning[0m[1m[97m: unused variable: `count`[0m
    [1m[96m--> [0mcrates\winrust-desktop\src\alttab.rs:242:13
     [1m[96m|[0m
@@ -309,7 +309,7 @@ exit=101
     [1m[96m|[0m
     [1m[96m= [0m[1m[97mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
 
-[1m[93mwarning[0m: `winrust-launcher` (bin "WinRust" test) generated 1 warning (1 duplicate)
+[1m[93mwarning[0m: `winrust-launcher` (bin "WinRust") generated 1 warning (1 duplicate)
 [1m[93mwarning[0m[1m[97m: field `pid` is never read[0m
   [1m[96m--> [0mcrates\winrust-desktop\src\alttab.rs:41:16
    [1m[96m|[0m
@@ -415,16 +415,45 @@ exit=101
 [1m[96m136[0m [1m[96m| [0m    /// [92m  [0mсворачивается" report.
     [1m[96m|[0m         [92m++[0m
 
-[1m[93mwarning[0m: `winrust-desktop` (bin "winrust-desktop") generated 10 warnings (run `cargo clippy --fix --bin "winrust-desktop" -p winrust-desktop -- ` to apply 3 suggestions)
+[1m[93mwarning[0m: `winrust-desktop` (bin "winrust-desktop" test) generated 10 warnings (run `cargo clippy --fix --bin "winrust-desktop" -p winrust-desktop --tests -- ` to apply 3 suggestions)
+[1m[93mwarning[0m: `winrust-desktop` (bin "winrust-desktop") generated 10 warnings (10 duplicates)
 [1m[92m    Checking[0m ureq v2.12.1
-[1m[93mwarning[0m: `winrust-desktop` (bin "winrust-desktop" test) generated 10 warnings (10 duplicates)
 [1m[92m    Checking[0m ehttp v0.5.0
 [1m[92m    Checking[0m egui_extras v0.29.1
 [1m[92m    Checking[0m winrust-sysctl v0.10.0 (D:\a\WinRust\WinRust\crates\winrust-sysctl)
 [1m[92m    Checking[0m winrust-services v0.10.0 (D:\a\WinRust\WinRust\crates\winrust-services)
-[1m[92m    Checking[0m winrust-taskmgr v0.10.0 (D:\a\WinRust\WinRust\crates\winrust-taskmgr)
-[1m[92m    Checking[0m winrust-explorer v0.10.0 (D:\a\WinRust\WinRust\crates\winrust-explorer)
 [1m[93mwarning[0m: `winrust-core` (lib test) generated 12 warnings (12 duplicates)
+[1m[92m    Checking[0m winrust-explorer v0.10.0 (D:\a\WinRust\WinRust\crates\winrust-explorer)
+[1m[92m    Checking[0m winrust-taskmgr v0.10.0 (D:\a\WinRust\WinRust\crates\winrust-taskmgr)
+[1m[93mwarning[0m[1m[97m: unused variable: `entries`[0m
+   [1m[96m--> [0mcrates\winrust-explorer\src\app\panels.rs:236:17
+    [1m[96m|[0m
+[1m[96m236[0m [1m[96m|[0m             let entries = self.sorted_filtered();
+    [1m[96m|[0m                 [1m[93m^^^^^^^[0m [1m[93mhelp: if this is intentional, prefix it with an underscore: `_entries`[0m
+    [1m[96m|[0m
+    [1m[96m= [0m[1m[97mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+[1m[91merror[E0382][0m[1m[97m: borrow of moved value: `path`[0m
+   [1m[96m--> [0mcrates\winrust-explorer\src\app\panels.rs:662:37
+    [1m[96m|[0m
+[1m[96m620[0m [1m[96m|[0m [1m[96m...[0m                   if let Some(path) = folder.path() {
+    [1m[96m|[0m                                   [1m[96m----[0m
+    [1m[96m|[0m                                   [1m[96m|[0m
+    [1m[96m|[0m                                   [1m[96mthis reinitialization might get skipped[0m
+    [1m[96m|[0m                                   [1m[96mmove occurs because `path` has type `std::path::PathBuf`, which does not implement the `Copy` trait[0m
+[1m[96m...[0m
+[1m[96m657[0m [1m[96m|[0m [1m[96m...[0m                           nav = Some(path);
+    [1m[96m|[0m                                          [1m[96m----[0m [1m[96mvalue moved here[0m
+[1m[96m...[0m
+[1m[96m662[0m [1m[96m|[0m [1m[96m...[0m                           path.display()
+    [1m[96m|[0m                               [1m[91m^^^^[0m [1m[91mvalue borrowed here after move[0m
+    [1m[96m|[0m
+    [1m[96m= [0m[1m[97mnote[0m: borrow occurs due to deref coercion to `std::path::Path`
+[1m[96mhelp[0m: consider cloning the value if the performance cost is acceptable
+    [1m[96m|[0m
+[1m[96m657[0m [1m[96m| [0m                                    nav = Some(path[92m.clone()[0m);
+    [1m[96m|[0m                                                    [92m++++++++[0m
+
 [1m[93mwarning[0m[1m[97m: type `app::model::Sampler` is more private than the item `app::TaskManagerApp::sampler`[0m
    [1m[96m--> [0mcrates\winrust-taskmgr\src\app.rs:55:5
     [1m[96m|[0m
@@ -502,154 +531,11 @@ exit=101
      [1m[96m|[0m
      [1m[96m= [0m[1m[97mhelp[0m: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#useless_conversion
 
-[1m[93mwarning[0m: `winrust-taskmgr` (bin "winrust-taskmgr") generated 7 warnings (run `cargo clippy --fix --bin "winrust-taskmgr" -p winrust-taskmgr -- ` to apply 3 suggestions)
-[1m[91merror[E0599][0m[1m[97m: no method named `frame` found for struct `egui::Response` in the current scope[0m
-   [1m[96m--> [0mcrates\winrust-explorer\src\app\panels.rs:112:18
-    [1m[96m|[0m
-[1m[96m110[0m [1m[96m|[0m             if ui
-[1m[96m111[0m [1m[96m|[0m                 .button(RichText::new("↻").size(14.0))
-[1m[96m112[0m [1m[96m|[0m                 .frame(false)
-    [1m[96m|[0m                  [1m[91m^^^^^[0m [1m[91mmethod not found in `egui::Response`[0m
-
-[1m[91merror[E0599][0m[1m[97m: no method named `frame` found for struct `egui::Response` in the current scope[0m
-   [1m[96m--> [0mcrates\winrust-explorer\src\app\panels.rs:121:18
-    [1m[96m|[0m
-[1m[96m119[0m [1m[96m|[0m             if ui
-[1m[96m120[0m [1m[96m|[0m                 .button(RichText::new("✎").size(13.0))
-[1m[96m121[0m [1m[96m|[0m                 .frame(false)
-    [1m[96m|[0m                  [1m[91m^^^^^[0m [1m[91mmethod not found in `egui::Response`[0m
-
-[1m[91merror[E0599][0m[1m[97m: no method named `frame` found for struct `egui::Response` in the current scope[0m
-   [1m[96m--> [0mcrates\winrust-explorer\src\app\panels.rs:157:18
-    [1m[96m|[0m
-[1m[96m155[0m [1m[96m|[0m             if ui
-[1m[96m156[0m [1m[96m|[0m                 .button(RichText::new("+").size(15.0).strong())
-[1m[96m157[0m [1m[96m|[0m                 .frame(false)
-    [1m[96m|[0m                  [1m[91m^^^^^[0m [1m[91mmethod not found in `egui::Response`[0m
-
-[1m[91merror[E0599][0m[1m[97m: no method named `on_hover_text` found for struct `egui::InnerResponse<R>` in the current scope[0m
-   [1m[96m--> [0mcrates\winrust-explorer\src\app\panels.rs:362:30
-    [1m[96m|[0m
-[1m[96m344[0m [1m[96m|[0m [1m[96m...[0m                   ui.menu_button(RichText::new("▾").size(11.0).weak(), |ui| {
-[1m[96m345[0m [1m[96m|[0m [1m[96m...[0m                       ui.set_min_width(210.0);
-[1m[96m346[0m [1m[96m|[0m [1m[96m...[0m                       if ui.button(t("Home")).clicked() {
-[1m[96m347[0m [1m[96m|[0m [1m[96m...[0m                           if let Some(p) = KnownFolder::Profile.path() {
-[1m[96m348[0m [1m[96m|[0m [1m[96m...[0m                               target = Some(p);
-[1m[96m349[0m [1m[96m|[0m [1m[96m...[0m                           }
-[1m[96m350[0m [1m[96m|[0m [1m[96m...[0m                           ui.close_menu();
-[1m[96m351[0m [1m[96m|[0m [1m[96m...[0m                       }
-[1m[96m352[0m [1m[96m|[0m [1m[96m...[0m                       if ui.button(t("This PC")).clicked() {
-[1m[96m353[0m [1m[96m|[0m [1m[96m...[0m                           special = Some(Special::Computer);
-[1m[96m354[0m [1m[96m|[0m [1m[96m...[0m                           ui.close_menu();
-[1m[96m355[0m [1m[96m|[0m [1m[96m...[0m                       }
-[1m[96m356[0m [1m[96m|[0m [1m[96m...[0m                       ui.separator();
-[1m[96m357[0m [1m[96m|[0m [1m[96m...[0m                       if ui.button(t("Edit address")).clicked() {
-[1m[96m358[0m [1m[96m|[0m [1m[96m...[0m                           start_edit = true;
-[1m[96m359[0m [1m[96m|[0m [1m[96m...[0m                           ui.close_menu();
-[1m[96m360[0m [1m[96m|[0m [1m[96m...[0m                       }
-[1m[96m361[0m [1m[96m|[0m [1m[96m...[0m                   })
-[1m[96m362[0m [1m[96m|[0m [1m[96m...[0m                   .on_hover_text(t("Jump to path"));
-    [1m[96m|[0m                        [1m[91m^^^^^^^^^^^^^[0m [1m[91mmethod not found in `egui::InnerResponse<std::option::Option<()>>`[0m
-    [1m[96m|[0m
-[1m[96mhelp[0m: one of the expressions' fields has a method of the same name
-    [1m[96m|[0m
-[1m[96m362[0m [1m[96m| [0m                            .[92mresponse.[0mon_hover_text(t("Jump to path"));
-    [1m[96m|[0m                              [92m+++++++++[0m
-
-[1m[91merror[E0599][0m[1m[97m: no method named `on_hover_text` found for struct `egui::InnerResponse<R>` in the current scope[0m
-   [1m[96m--> [0mcrates\winrust-explorer\src\app\panels.rs:477:14
-    [1m[96m|[0m
-[1m[96m453[0m [1m[96m|[0m             ui.menu_button(
-[1m[96m454[0m [1m[96m|[0m                 RichText::new(if sort_asc { "⇅" } else { "⇅" }).size(13.0),
-[1m[96m455[0m [1m[96m|[0m                 |ui| {
-[1m[96m456[0m [1m[96m|[0m                     ui.set_min_width(180.0);
-[1m[96m457[0m [1m[96m|[0m                     for k in SortKeySerde::ALL {
-[1m[96m458[0m [1m[96m|[0m                         let selected = sort_key == k;
-[1m[96m459[0m [1m[96m|[0m                         if ui.selectable_label(selected, k.label()).clicked() {
-[1m[96m460[0m [1m[96m|[0m                             self.set_sort(k);
-[1m[96m461[0m [1m[96m|[0m                             ui.close_menu();
-[1m[96m462[0m [1m[96m|[0m                         }
-[1m[96m463[0m [1m[96m|[0m                     }
-[1m[96m464[0m [1m[96m|[0m                     ui.separator();
-[1m[96m465[0m [1m[96m|[0m                     if ui.selectable_label(sort_asc, t("Ascending")).clicked() {
-[1m[96m466[0m [1m[96m|[0m                         self.current_mut().sort_asc = true;
-[1m[96m467[0m [1m[96m|[0m                         self.remember_prefs();
-[1m[96m468[0m [1m[96m|[0m                         ui.close_menu();
-[1m[96m469[0m [1m[96m|[0m                     }
-[1m[96m470[0m [1m[96m|[0m                     if ui.selectable_label(!sort_asc, t("Descending")).clicked() {
-[1m[96m471[0m [1m[96m|[0m                         self.current_mut().sort_asc = false;
-[1m[96m472[0m [1m[96m|[0m                         self.remember_prefs();
-[1m[96m473[0m [1m[96m|[0m                         ui.close_menu();
-[1m[96m474[0m [1m[96m|[0m                     }
-[1m[96m475[0m [1m[96m|[0m                 },
-[1m[96m476[0m [1m[96m|[0m             )
-[1m[96m477[0m [1m[96m|[0m             .on_hover_text(format!("{}: {}{}", t("Sort"), sort_key.label(), if sort_asc { " ▲" } else { " ▼" }));
-    [1m[96m|[0m              [1m[91m^^^^^^^^^^^^^[0m [1m[91mmethod not found in `egui::InnerResponse<std::option::Option<()>>`[0m
-    [1m[96m|[0m
-[1m[96mhelp[0m: one of the expressions' fields has a method of the same name
-    [1m[96m|[0m
-[1m[96m477[0m [1m[96m| [0m            .[92mresponse.[0mon_hover_text(format!("{}: {}{}", t("Sort"), sort_key.label(), if sort_asc { " ▲" } else { " ▼" }));
-    [1m[96m|[0m              [92m+++++++++[0m
-
-[1m[91merror[E0277][0m[1m[97m: cannot multiply `{float}` by `{integer}`[0m
-   [1m[96m--> [0mcrates\winrust-explorer\src\app\panels.rs:614:58
-    [1m[96m|[0m
-[1m[96m614[0m [1m[96m|[0m                 let cell_w = (ui.available_width() - 4.0 * 2) / per_row as f32;
-    [1m[96m|[0m                                                          [1m[91m^[0m [1m[91mno implementation for `{float} * {integer}`[0m
-    [1m[96m|[0m
-    [1m[96m= [0m[1m[97mhelp[0m: the trait `std::ops::Mul<{integer}>` is not implemented for `{float}`
-    [1m[96m= [0m[1m[97mhelp[0m: the following other types implement trait `std::ops::Mul<Rhs>`:
-              `&f128` implements `std::ops::Mul<f128>`
-              `&f128` implements `std::ops::Mul`
-              `&f16` implements `std::ops::Mul<f16>`
-              `&f16` implements `std::ops::Mul`
-              `&f32` implements `std::ops::Mul<f32>`
-              `&f32` implements `std::ops::Mul`
-              `&f64` implements `std::ops::Mul<f64>`
-              `&f64` implements `std::ops::Mul`
-            and 85 others
-
-[1m[91merror[E0599][0m[1m[97m: no method named `on_hover_text` found for struct `egui::InnerResponse<R>` in the current scope[0m
-   [1m[96m--> [0mcrates\winrust-explorer\src\app\panels.rs:876:10
-    [1m[96m|[0m
-[1m[96m849[0m [1m[96m|[0m         ui.menu_button(RichText::new(format!("⚙  {}", t("Settings"))).size(13.0).strong(), |ui| {
-[1m[96m850[0m [1m[96m|[0m             ui.set_min_width(210.0);
-[1m[96m851[0m [1m[96m|[0m             let mut hidden = self.current().show_hidden;
-[1m[96m852[0m [1m[96m|[0m             if ui.checkbox(&mut hidden, t("Hidden items")).changed() {
-[1m[96m853[0m [1m[96m|[0m                 self.current_mut().show_hidden = hidden;
-[1m[96m854[0m [1m[96m|[0m                 self.remember_prefs();
-[1m[96m855[0m [1m[96m|[0m                 self.refresh();
-[1m[96m856[0m [1m[96m|[0m             }
-[1m[96m857[0m [1m[96m|[0m             let mut prev = self.preview_open;
-[1m[96m858[0m [1m[96m|[0m             if ui.checkbox(&mut prev, t("Preview pane")).changed() {
-[1m[96m859[0m [1m[96m|[0m                 self.preview_open = prev;
-[1m[96m860[0m [1m[96m|[0m             }
-[1m[96m861[0m [1m[96m|[0m             let mut sidebar = self.sidebar_open;
-[1m[96m862[0m [1m[96m|[0m             if ui.checkbox(&mut sidebar, t("Navigation pane")).changed() {
-[1m[96m863[0m [1m[96m|[0m                 self.sidebar_open = sidebar;
-[1m[96m864[0m [1m[96m|[0m             }
-[1m[96m865[0m [1m[96m|[0m             ui.separator();
-[1m[96m866[0m [1m[96m|[0m             if ui.button(t("Refresh (F5)")).clicked() {
-[1m[96m867[0m [1m[96m|[0m                 self.refresh();
-[1m[96m868[0m [1m[96m|[0m                 ui.close_menu();
-[1m[96m869[0m [1m[96m|[0m             }
-[1m[96m870[0m [1m[96m|[0m             if ui.button(t("Select all (Ctrl+A)")).clicked() {
-[1m[96m871[0m [1m[96m|[0m                 let paths: Vec<PathBuf> = self.sorted_filtered().iter().map(|e| e.path.clone()).collect();
-[1m[96m872[0m [1m[96m|[0m                 self.current_mut().selection = paths;
-[1m[96m873[0m [1m[96m|[0m                 ui.close_menu();
-[1m[96m874[0m [1m[96m|[0m             }
-[1m[96m875[0m [1m[96m|[0m         })
-[1m[96m876[0m [1m[96m|[0m         .on_hover_text(t("Settings"));
-    [1m[96m|[0m          [1m[91m^^^^^^^^^^^^^[0m [1m[91mmethod not found in `egui::InnerResponse<std::option::Option<()>>`[0m
-    [1m[96m|[0m
-[1m[96mhelp[0m: one of the expressions' fields has a method of the same name
-    [1m[96m|[0m
-[1m[96m876[0m [1m[96m| [0m        .[92mresponse.[0mon_hover_text(t("Settings"));
-    [1m[96m|[0m          [92m+++++++++[0m
-
-[1m[93mwarning[0m: `winrust-taskmgr` (bin "winrust-taskmgr" test) generated 7 warnings (7 duplicates)
-[1m[97mSome errors have detailed explanations: E0277, E0599.[0m
-[1m[97mFor more information about an error, try `rustc --explain E0277`.[0m
-[1m[91merror[0m: could not compile `winrust-explorer` (bin "winrust-explorer" test) due to 7 previous errors
+[1m[93mwarning[0m: `winrust-taskmgr` (bin "winrust-taskmgr" test) generated 7 warnings (run `cargo clippy --fix --bin "winrust-taskmgr" -p winrust-taskmgr --tests -- ` to apply 3 suggestions)
+[1m[93mwarning[0m: `winrust-taskmgr` (bin "winrust-taskmgr") generated 7 warnings (7 duplicates)
+[1m[97mFor more information about this error, try `rustc --explain E0382`.[0m
+[1m[93mwarning[0m: `winrust-explorer` (bin "winrust-explorer") generated 1 warning
+[1m[91merror[0m: could not compile `winrust-explorer` (bin "winrust-explorer") due to 1 previous error; 1 warning emitted
 [1m[93mwarning[0m: build failed, waiting for other jobs to finish...
-[1m[91merror[0m: could not compile `winrust-explorer` (bin "winrust-explorer") due to 7 previous errors
+[1m[93mwarning[0m: `winrust-explorer` (bin "winrust-explorer" test) generated 1 warning (1 duplicate)
+[1m[91merror[0m: could not compile `winrust-explorer` (bin "winrust-explorer" test) due to 1 previous error; 1 warning emitted
