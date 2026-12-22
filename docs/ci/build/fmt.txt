@@ -1,1 +1,63 @@
-exit=0
+exit=1
+Diff in \\?\D:\a\WinRust\WinRust\crates\winrust-core\src\system\tune.rs:10:
+ use crate::error::Result;
+ use crate::registry::{self, Root};
+ use crate::restore::{RegistrySnapshot, RegistryValue, ServiceSnapshot};
+[31m-use crate::service::{ScManager, StartType, ACCESS_CHANGE_CONFIG, ACCESS_QUERY_CONFIG, ACCESS_QUERY_STATUS, ACCESS_STOP};
+[0m[32m+use crate::service::{
+[0m[32m+    ScManager, StartType, ACCESS_CHANGE_CONFIG, ACCESS_QUERY_CONFIG, ACCESS_QUERY_STATUS,
+[0m[32m+    ACCESS_STOP,
+[0m[32m+};
+[0m 
+ /// A tweak the machine can apply.  The `id()` string is the stable key used
+ /// in logs and in the backup sessions.
+Diff in \\?\D:\a\WinRust\WinRust\crates\winrust-core\src\system\tune.rs:217:
+ fn raw_u32(previous: &Option<RegistryValue>) -> Option<u32> {
+     let p = previous.as_ref()?;
+     if p.data.len() >= 4 {
+[31m-        Some(u32::from_le_bytes([p.data[0], p.data[1], p.data[2], p.data[3]]))
+[0m[32m+        Some(u32::from_le_bytes([
+[0m[32m+            p.data[0], p.data[1], p.data[2], p.data[3],
+[0m[32m+        ]))
+[0m     } else {
+         None
+     }
+Diff in \\?\D:\a\WinRust\WinRust\crates\winrust-core\src\system\tune.rs:419:
+     fn delivery_optimization_target_is_hklm_lan_mode() {
+         let (root, path, name, expected) = Tweak::DeliveryOptimization.registry_target().unwrap();
+         assert_eq!(root, Root::LocalMachine);
+[31m-        assert_eq!(path, r"SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization");
+[0m[32m+        assert_eq!(
+[0m[32m+            path,
+[0m[32m+            r"SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization"
+[0m[32m+        );
+[0m         assert_eq!(name, "DODownloadMode");
+         assert_eq!(expected, 1);
+     }
+Diff in \\?\D:\a\WinRust\WinRust\crates\winrust-launcher\src\main.rs:21:
+ use std::time::{Duration, Instant};
+ use winrust_core::i18n::{self, Lang};
+ use winrust_core::install::{self, Integration, TargetSpec};
+[31m-use winrust_core::tune;
+[0m use winrust_core::process;
+ use winrust_core::restore;
+ use winrust_core::service::{ScManager, ServiceState};
+Diff in \\?\D:\a\WinRust\WinRust\crates\winrust-launcher\src\main.rs:28:
+ use winrust_core::shell;
+ use winrust_core::system;
+[32m+use winrust_core::tune;
+[0m use winrust_core::user;
+ use winrust_core::{t, tf, ts};
+ 
+Diff in \\?\D:\a\WinRust\WinRust\crates\winrust-launcher\src\main.rs:881:
+                         self.backups.insert(0, session);
+                         self.log(LogKind::Ok, tf!("{} backup saved", ts(tweak.title())));
+                     }
+[31m-                    Err(e) => self.log(LogKind::Warn, tf!("{} backup not saved: {}", ts(tweak.title()), e)),
+[0m[32m+                    Err(e) => self.log(
+[0m[32m+                        LogKind::Warn,
+[0m[32m+                        tf!("{} backup not saved: {}", ts(tweak.title()), e),
+[0m[32m+                    ),
+[0m                 }
+                 self.tweaks = tune::Tweak::ALL
+                     .iter()
