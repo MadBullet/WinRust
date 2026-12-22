@@ -264,36 +264,82 @@ pub static ENTRIES: &[(&str, &str)] = &[
     ("Access to the machine", "Доступ к компьютеру"),
     ("Unsaved work in open programs will be lost.", "Несохранённые данные в открытых программах будут потеряны."),
     ("Hibernation is not enabled on this PC", "Гибернация не включена на этом компьютере"),
-    // Privacy & telemetry
-    ("Privacy & telemetry", "Приватность и телеметрия"),
+    // Privacy & maintenance
+    ("Privacy & maintenance", "Приватность и обслуживание"),
     (
-        "Windows 11 collects diagnostic data in the background. Disabling it does not change what the OS offers — it only stops the upload.",
-        "Windows 11 в фоне собирает диагностические данные. Отключение не меняет работу системы — только прекращает отправку данных.",
+        "Small, reversible changes to the machine. Each one saves a backup of the exact state it changed, so it can be undone from the backup list. Startup items you own are not touched — manage those individually.",
+        "Небольшие обратимые изменения компьютера. Каждый элемент сохраняет резервную копию состояния, которое изменил, поэтому его можно отменить из списка резервных копий. Автозагрузка вашей системы не затрагивается — управляйте ею по отдельности.",
     ),
-    ("Telemetry: off", "Телеметрия: выключена"),
-    ("Telemetry: not disabled", "Телеметрия: не отключена"),
+    ("Open Privacy & maintenance", "Открыть приватность и обслуживание"),
+    (
+        "Telemetry, ads & tips, the Start menu feed, the print spooler and Delivery Optimization live on the dedicated page.",
+        "Телеметрия, реклама и подсказки, лента меню «Пуск», служба печати и оптимизация доставки находятся на отдельной странице.",
+    ),
+    ("Off", "Выключено"),
+    ("Not disabled", "Не отключено"),
+    ("Restore {}", "Восстановить {}"),
+    ("Administrator rights are required", "Требуются права администратора"),
+    (
+        "Undo the latest recorded change for this one via its backup",
+        "Отмените последнее зафиксированное изменение для этой службы через её резервную копию",
+    ),
+    // Windows 11 telemetry
+    ("Windows 11 telemetry", "Телеметрия Windows 11"),
+    (
+        "Never sends diagnostic data: AllowTelemetry = 0 and DiagTrack disabled.",
+        "Никогда не отправляет диагностические данные: AllowTelemetry = 0 и DiagTrack отключён.",
+    ),
     ("Disable Windows 11 telemetry", "Отключить телеметрию Windows 11"),
-    ("Restore telemetry", "Восстановить телеметрию"),
+    // Ads & tips push
+    ("Ads & tips push", "Реклама и подсказки"),
     (
-        "Undo the latest telemetry change via its backup",
-        "Отменить последнее изменение телеметрии через его резервную копию",
+        "Delivers ads and tips in the background — disabling it stops the push.",
+        "В фоне отправляет рекламу и подсказки — отключение останавливает отправку.",
+    ),
+    ("Disable Ads & tips push", "Отключить рекламу и подсказки"),
+    // Start menu feed
+    ("Start menu feed", "Лента меню «Пуск»"),
+    (
+        "Hides the News & Interests feed in the Start menu.",
+        "Скрывает ленту «Новости и интересное» в меню «Пуск».",
+    ),
+    ("Hide Start menu feed", "Скрыть ленту меню «Пуск»"),
+    // Print spooler
+    ("Print spooler", "Служба печати"),
+    (
+        "Nothing prints while this is disabled. Re-enable it if you have a printer.",
+        "Пока оно отключено, печати не будет. Включите его снова, если у вас есть принтер.",
+    ),
+    ("Disable print spooler", "Отключить службу печати"),
+    // Delivery Optimization
+    ("Delivery Optimization", "Оптимизация доставки"),
+    (
+        "LAN-only mode: updates are fetched on the same network, not from the Internet.",
+        "Режим LAN: обновления загружаются через свою сеть, а не из интернета.",
+    ),
+    ("Set to LAN mode", "Включить режим LAN"),
+    // Backup / apply messages
+    ("{} applied", "{} применено"),
+    ("{} skipped", "{} пропущено"),
+    ("{} is already off", "{} уже выключено"),
+    ("{} backup saved", "Резервная копия {} сохранена"),
+    ("{} backup not saved: {}", "Резервная копия {} не сохранена: {}"),
+    ("No recorded {} change found to undo", "Нет записи об изменении {} — нечего откатывать"),
+    ("{} restore failed: {}", "Ошибка восстановления {}: {}"),
+    (
+        "Spooler skipped — printers found",
+        "Служба печати пропущена — найдены принтеры",
     ),
     (
-        "Stops and disables DiagTrack and sets the Data Collection policy to never send",
-        "Останавливает DiagTrack и отключает службу, а политику Data Collection переводит в «никогда не отправлять»",
+        "Spooler skipped — cannot determine printers",
+        "Служба печати пропущена — не удаётся определить принтеры",
     ),
     (
-        "No recorded telemetry change found to undo",
-        "Записанных изменений телеметрии нет — нечего откатывать",
+        "printers found — Spooler left running",
+        "найдены принтеры — Служба печати оставлена включенной",
     ),
-    ("Windows 11 telemetry disabled", "Телеметрия Windows 11 отключена"),
-    ("Telemetry restored", "Телеметрия восстановлена"),
-    ("Telemetry backup saved", "Резервная копия телеметрии сохранена"),
-    ("Telemetry backup not saved: {}", "Резервная копия телеметрии не сохранена: {}"),
-    ("Windows 11 telemetry is already off", "Телеметрия Windows 11 уже отключена"),
-    ("Telemetry needs administrator rights", "Для изменения телеметрии нужны права администратора"),
-    ("WinRust privacy & telemetry", "WinRust: приватность и телеметрия"),
-    ("WinRust telemetry off", "Отключение телеметрии WinRust"),
-    ("Telemetry restore failed: {}", "Ошибка восстановления телеметрии: {}"),
-    ("Telemetry: {}", "Телеметрия: {}"),
+    (
+        "could not determine printers — Spooler left running",
+        "не удаётся определить принтеры — Служба печати оставлена включенной",
+    ),
 ];

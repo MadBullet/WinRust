@@ -51,7 +51,7 @@ pub mod system;
 pub use devices::{audio, install, net};
 pub use shell::window;
 pub use storage::{disk, fileassoc, files, registry, restore, thumb};
-pub use system::{gpu, privacy, process, service, user};
+pub use system::{gpu, process, service, tune, user};
 
 pub use error::{Result, WinError};
 pub use handle::Handle;

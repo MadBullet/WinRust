@@ -21,7 +21,7 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 use winrust_core::i18n::{self, Lang};
 use winrust_core::install::{self, Integration, TargetSpec};
-use winrust_core::privacy;
+use winrust_core::tune;
 use winrust_core::process;
 use winrust_core::restore;
 use winrust_core::service::{ScManager, ServiceState};
@@ -229,6 +229,18 @@ impl ComponentState {
 }
 
 // ---------------------------------------------------------------------------
+// Central-page tabs
+// ---------------------------------------------------------------------------
+
+/// Which page sits in the middle of the launcher.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Tab {
+    Components,
+    Maintenance,
+    Settings,
+}
+
+// ---------------------------------------------------------------------------
 // Launcher state
 // ---------------------------------------------------------------------------
 
@@ -262,10 +274,10 @@ struct LauncherApp {
     show_backups: bool,
     /// Driver service registered?  Probed through the SCM.
     kernel_installed: bool,
-    /// Privacy tweak state, read live and re-polled every few seconds.
-    privacy: privacy::TelemetrySnapshot,
-    /// When the privacy tweak was last re-read.
-    last_privacy_scan: Instant,
+    /// Privacy & maintenance tweak state, read live and re-polled every few seconds.
+    tweaks: Vec<tune::TweakCapture>,
+    /// When the tweak state was last re-read.
+    last_tweak_scan: Instant,
     /// Last `winrust-driver status` line, if the driver answered.
     kernel_status: Option<String>,
     /// UI language; saved on change so every component follows.
@@ -274,8 +286,8 @@ struct LauncherApp {
     appearance: winrust_core::i18n::Appearance,
     appearance_dirty: bool,
     hwnd: isize,
-    /// Show the appearance/language page instead of the component list.
-    show_settings: bool,
+    /// Which page is in the middle of the launcher.
+    tab: Tab,
 }
 
 struct LogLine {
@@ -356,14 +368,17 @@ impl LauncherApp {
             backup_scan_at: Instant::now(),
             show_backups: false,
             kernel_installed: kernel_service_installed(),
-            privacy: privacy::snapshot(),
-            last_privacy_scan: Instant::now(),
+            tweaks: tune::Tweak::ALL
+                .iter()
+                .map(|&t| tune::snapshot(t))
+                .collect(),
+            last_tweak_scan: Instant::now(),
             kernel_status: None,
             lang: i18n::current(),
             appearance: i18n::settings::load(),
             appearance_dirty: false,
             hwnd: 0,
-            show_settings: false,
+            tab: Tab::Components,
         }
     }
 
@@ -415,9 +430,12 @@ impl LauncherApp {
             }
             self.last_services = Instant::now();
         }
-        if self.last_privacy_scan.elapsed() >= Duration::from_secs(5) {
-            self.privacy = privacy::snapshot();
-            self.last_privacy_scan = Instant::now();
+        if self.last_tweak_scan.elapsed() >= Duration::from_secs(5) {
+            self.tweaks = tune::Tweak::ALL
+                .iter()
+                .map(|&t| tune::snapshot(t))
+                .collect();
+            self.last_tweak_scan = Instant::now();
         }
         if self.backup_scan_at.elapsed() >= Duration::from_secs(10) {
             self.backups = restore::list_sessions();
@@ -785,24 +803,56 @@ impl LauncherApp {
         }
     }
 
-    /// Turn Windows 11 telemetry off: capture the machine exactly as it is,
+    /// Apply one maintenance tweak: capture the machine exactly as it is,
     /// apply the change, persist a backup session so the whole operation can
     /// be undone from the backup list.
-    fn apply_telemetry(&mut self) {
+    fn apply_tweak(&mut self, tweak: tune::Tweak) {
         if self.busy {
             return;
         }
-        if !self.user.privilege.may_modify_system() {
+        if tweak.needs_admin() && !self.user.privilege.may_modify_system() {
             self.status = ts("Administrator rights are required").to_string();
-            self.log(LogKind::Error, ts("Telemetry needs administrator rights"));
+            self.log(LogKind::Error, ts("Administrator rights are required"));
             return;
         }
         self.busy = true;
 
+        let snap = tune::snapshot(tweak);
+        if snap.active {
+            let msg = tf!("{} is already off", ts(tweak.title()));
+            self.log(LogKind::Info, msg);
+            self.busy = false;
+            return;
+        }
+
+        // Pre-check before any restore point is made: the Spooler must not
+        // be stopped while any printer exists.  Refusing here keeps the
+        // safety-net creation honest — no point creating a restore point for
+        // an operation that will never happen.
+        if tweak == tune::Tweak::Spooler {
+            match tune::printer_count() {
+                Some(0) => {}
+                Some(_) => {
+                    let msg = ts("Spooler skipped — printers found");
+                    self.log(LogKind::Warn, msg);
+                    self.status = msg.to_string();
+                    self.busy = false;
+                    return;
+                }
+                None => {
+                    let msg = ts("Spooler skipped — cannot determine printers");
+                    self.log(LogKind::Warn, msg);
+                    self.status = msg.to_string();
+                    self.busy = false;
+                    return;
+                }
+            }
+        }
+
         // Restore point: the same safety net as a component install.
         let mut restore_sequence = None;
-        if self.make_restore_point {
-            let result = restore::create_restore_point(ts("WinRust privacy & telemetry"));
+        if self.make_restore_point && tweak.needs_admin() {
+            let result = restore::create_restore_point(tf!("WinRust {}", tweak.title()));
             if result.created {
                 restore_sequence = Some(result.sequence);
                 let msg = tf!("System Restore point #{} created", result.sequence);
@@ -815,39 +865,42 @@ impl LauncherApp {
             }
         }
 
-        let snap = privacy::snapshot();
-        if snap.is_off() {
-            let msg = ts("Windows 11 telemetry is already off");
-            self.log(LogKind::Info, msg);
-            self.busy = false;
-            return;
-        }
-
-        match privacy::apply() {
-            Ok(actions) => {
+        match tune::apply(tweak) {
+            Ok(tune::TweakOutcome::Applied(actions)) => {
                 for a in &actions {
                     self.log(LogKind::Ok, a.clone());
                 }
-                let label = ts("WinRust telemetry off");
+                let label = tf!("WinRust {}", tweak.title());
                 match restore::backup_changes(
-                    label,
-                    snap.registry_snapshots(),
-                    snap.service_snapshots(),
+                    &label,
+                    snap.registry.clone(),
+                    snap.services.clone(),
                     restore_sequence,
                 ) {
                     Ok(session) => {
                         self.backups.insert(0, session);
-                        self.log(LogKind::Ok, ts("Telemetry backup saved"));
+                        self.log(LogKind::Ok, tf!("{} backup saved", ts(tweak.title())));
                     }
-                    Err(e) => self.log(LogKind::Warn, tf!("Telemetry backup not saved: {}", e)),
+                    Err(e) => self.log(LogKind::Warn, tf!("{} backup not saved: {}", ts(tweak.title()), e)),
                 }
-                self.privacy = privacy::snapshot();
-                let msg = ts("Windows 11 telemetry disabled").to_string();
+                self.tweaks = tune::Tweak::ALL
+                    .iter()
+                    .map(|&t| tune::snapshot(t))
+                    .collect();
+                let msg = tf!("{} applied", ts(tweak.title()));
                 self.status = msg.clone();
                 self.log(LogKind::Ok, msg);
             }
+            Ok(tune::TweakOutcome::Skipped(actions)) => {
+                for a in &actions {
+                    self.log(LogKind::Warn, a.clone());
+                }
+                let msg = tf!("{} skipped", ts(tweak.title()));
+                self.status = msg.clone();
+                self.log(LogKind::Info, msg);
+            }
             Err(e) => {
-                let msg = tf!("Telemetry: {}", e);
+                let msg = tf!("{}: {}", ts(tweak.title()), e);
                 self.log(LogKind::Error, msg.clone());
                 self.status = msg;
             }
@@ -855,46 +908,62 @@ impl LauncherApp {
         self.busy = false;
     }
 
-    /// Undo the latest telemetry change using the backup session that recorded
-    /// it — the machine no longer knows what it looked like before, only the
-    /// backup does.
-    fn restore_telemetry(&mut self) {
+    /// Undo the latest change for one tweak using the backup session that
+    /// recorded it.
+    fn restore_tweak(&mut self, tweak: tune::Tweak) {
         if self.busy {
             return;
         }
-        if !self.user.privilege.may_modify_system() {
+        if tweak.needs_admin() && !self.user.privilege.may_modify_system() {
             self.status = ts("Administrator rights are required").to_string();
-            self.log(LogKind::Error, ts("Telemetry needs administrator rights"));
+            self.log(LogKind::Error, ts("Administrator rights are required"));
             return;
         }
         self.busy = true;
-        let session = self
-            .backups
-            .iter()
-            .find(|s| s.registry.iter().any(|r| r.path == privacy::POLICY_PATH))
-            .cloned();
+        let session = self.find_tweak_session(tweak).cloned();
         match session {
             Some(session) => match restore::restore_session(&session) {
                 Ok(log) => {
                     for line in &log {
                         self.log(LogKind::Ok, line.clone());
                     }
-                    self.privacy = privacy::snapshot();
-                    self.status = ts("Telemetry restored").to_string();
+                    self.tweaks = tune::Tweak::ALL
+                        .iter()
+                        .map(|&t| tune::snapshot(t))
+                        .collect();
+                    self.status = tf!("{} restored", ts(tweak.title()));
                 }
                 Err(e) => {
-                    let msg = tf!("Telemetry restore failed: {}", e);
+                    let msg = tf!("{} restore failed: {}", ts(tweak.title()), e);
                     self.log(LogKind::Error, msg.clone());
                     self.status = msg;
                 }
             },
             None => {
-                let msg = ts("No recorded telemetry change found to undo");
+                let msg = tf!("No recorded {} change found to undo", ts(tweak.title()));
                 self.status = msg.to_string();
                 self.log(LogKind::Warn, msg);
             }
         }
         self.busy = false;
+    }
+
+    /// Find the newest backup session that contains a registry entry pointing
+    /// at this tweak's target, or a service entry for one of its services.
+    fn find_tweak_session(&self, tweak: tune::Tweak) -> Option<&restore::BackupSession> {
+        self.backups.iter().find(|session| {
+            if let Some((_, path, _, _)) = tweak.registry_target() {
+                if session.registry.iter().any(|r| r.path == path) {
+                    return true;
+                }
+            }
+            let services = tweak.services();
+            !services.is_empty()
+                && session
+                    .services
+                    .iter()
+                    .any(|s| services.contains(&s.name.as_str()))
+        })
     }
 
     /// The modal restored a session: components whose replaced files are back
@@ -1179,13 +1248,6 @@ impl eframe::App for LauncherApp {
                     }
                     ui.separator();
                     ui.label(RichText::new(self.os.as_str()).small().weak());
-                    ui.separator();
-                    if ui
-                        .selectable_label(self.show_settings, format!("☰ {}", t("Settings")))
-                        .clicked()
-                    {
-                        self.show_settings = !self.show_settings;
-                    }
                     // The language selector lives here, in the header, so it is
                     // the first thing a new user sees.
                     ui.label(RichText::new(format!("🌐 {}", t("Language"))).small().weak());
@@ -1218,7 +1280,24 @@ impl eframe::App for LauncherApp {
                     }
                 });
             });
-            ui.add_space(8.0);
+            // --- Tab bar: which page sits in the middle of the window ---
+            ui.add_space(2.0);
+            ui.horizontal(|ui| {
+                for (tab, label) in [
+                    (Tab::Components, ts("Components")),
+                    (Tab::Maintenance, ts("Privacy & maintenance")),
+                    (Tab::Settings, ts("Settings")),
+                ] {
+                    if ui.selectable_label(self.tab == tab, label).clicked()
+                        && self.tab != tab
+                    {
+                        self.tab = tab;
+                    }
+                }
+            });
+            ui.add_space(4.0);
+            ui.separator();
+            ui.add_space(4.0);
         });
 
         egui::TopBottomPanel::bottom("footer").show(ctx, |ui| {
@@ -1260,12 +1339,10 @@ impl eframe::App for LauncherApp {
             .width_range(320.0..=620.0)
             .show(ctx, |ui| self.side_panel(ui));
 
-        egui::CentralPanel::default().show(ctx, |ui| {
-            if self.show_settings {
-                self.settings_page(ui);
-            } else {
-                self.main_panel(ui);
-            }
+        egui::CentralPanel::default().show(ctx, |ui| match self.tab {
+            Tab::Components => self.main_panel(ui),
+            Tab::Maintenance => self.maintenance_page(ui),
+            Tab::Settings => self.settings_page(ui),
         });
 
         self.confirm_modal(ctx);
@@ -1560,48 +1637,17 @@ impl LauncherApp {
             }
             ui.separator();
 
-            // ---- Privacy & telemetry -------------------------------------
-            ui.heading(ts("Privacy & telemetry"));
+            // ---- Privacy & maintenance hint ------------------------------
+            ui.heading(ts("Privacy & maintenance"));
             ui.label(
                 RichText::new(ts(
-                    "Windows 11 collects diagnostic data in the background. Disabling it does not change what the OS offers — it only stops the upload.",
+                    "Telemetry, ads & tips, the Start menu feed, the print spooler and Delivery Optimization live on the dedicated page.",
                 ))
                 .small()
                 .weak(),
             );
-            ui.add_space(4.0);
-            let elevated = self.user.privilege.may_modify_system();
-            let off = self.privacy.is_off();
-            if off {
-                ui.label(
-                    RichText::new(ts("Telemetry: off"))
-                        .small()
-                        .color(Color32::from_rgb(120, 220, 120)),
-                );
-                if ui
-                    .add_enabled(elevated && !self.busy, egui::Button::new(ts("Restore telemetry")))
-                    .on_hover_text(ts("Undo the latest telemetry change via its backup"))
-                    .clicked()
-                {
-                    self.restore_telemetry();
-                }
-            } else {
-                ui.label(RichText::new(ts("Telemetry: not disabled")).small().weak());
-                if ui
-                    .add_enabled(
-                        elevated && !self.busy,
-                        egui::Button::new(ts("Disable Windows 11 telemetry")),
-                    )
-                    .on_hover_text(ts(
-                        "Stops and disables DiagTrack and sets the Data Collection policy to never send",
-                    ))
-                    .clicked()
-                {
-                    self.apply_telemetry();
-                }
-            }
-            if !elevated {
-                ui.label(RichText::new(ts("Administrator rights are required")).small().weak());
+            if ui.button(ts("Open Privacy & maintenance")).clicked() {
+                self.tab = Tab::Maintenance;
             }
             ui.separator();
 
@@ -1683,6 +1729,96 @@ impl LauncherApp {
                 ui.label(RichText::new(self.status.as_str()).small().strong());
             }
         });
+    }
+
+    /// Privacy & maintenance page: the five tweaks as cards, each with a
+    /// live state line and its own apply/restore path.
+    ///
+    /// The tweaks are wired to [`tune`], which owns everything that touches
+    /// the machine.  User-owned startup items are deliberately absent —
+    /// autostart is managed individually elsewhere.
+    fn maintenance_page(&mut self, ui: &mut egui::Ui) {
+        ui.heading(ts("Privacy & maintenance"));
+        ui.label(
+            RichText::new(ts(
+                "Small, reversible changes to the machine. Each one saves a backup of the exact state it changed, so it can be undone from the backup list. Startup items you own are not touched — manage those individually.",
+            ))
+            .small()
+            .weak(),
+        );
+        ui.separator();
+        let elevated = self.user.privilege.may_modify_system();
+        let mut apply: Option<tune::Tweak> = None;
+        let mut restore: Option<tune::Tweak> = None;
+        egui::ScrollArea::vertical()
+            .auto_shrink([false, false])
+            .show(ui, |ui| {
+                for (idx, &tweak) in tune::Tweak::ALL.iter().enumerate() {
+                    let active = self.tweaks[idx].active;
+                    let needs_admin = tweak.needs_admin();
+                    let title = ts(tweak.title());
+                    let description = ts(tweak.description());
+                    let apply_label = ts(tweak.apply_label());
+                    let restore_label = tf!("Restore {}", title);
+
+                    let frame = egui::Frame::group(ui.style()).fill(Color32::from_rgb(28, 30, 36));
+                    frame.show(ui, |ui| {
+                        ui.horizontal(|ui| {
+                            ui.heading(title);
+                            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                                if active {
+                                    ui.label(
+                                        RichText::new(ts("Off"))
+                                            .small()
+                                            .color(Color32::from_rgb(120, 220, 120)),
+                                    );
+                                } else {
+                                    ui.label(RichText::new(ts("Not disabled")).small().weak());
+                                }
+                            });
+                        });
+                        ui.label(RichText::new(description).small().weak());
+                        ui.horizontal(|ui| {
+                            if active {
+                                if ui
+                                    .add_enabled(
+                                        !needs_admin || elevated,
+                                        egui::Button::new(restore_label),
+                                    )
+                                    .on_hover_text(ts(
+                                        "Undo the latest recorded change for this one via its backup",
+                                    ))
+                                    .clicked()
+                                {
+                                    restore = Some(tweak);
+                                }
+                            } else if ui
+                                .add_enabled(
+                                    !needs_admin || elevated,
+                                    egui::Button::new(apply_label),
+                                )
+                                .on_hover_text(description)
+                                .clicked()
+                            {
+                                apply = Some(tweak);
+                            }
+                        });
+                        if needs_admin && !elevated {
+                            ui.label(
+                                RichText::new(ts("Administrator rights are required"))
+                                    .small()
+                                    .weak(),
+                            );
+                        }
+                    });
+                }
+            });
+        if let Some(tweak) = apply {
+            self.apply_tweak(tweak);
+        }
+        if let Some(tweak) = restore {
+            self.restore_tweak(tweak);
+        }
     }
 
     /// Settings page: language and the shared appearance block.
@@ -1930,9 +2066,12 @@ impl LauncherApp {
                         self.log(LogKind::Info, line);
                     }
                     // The backup is a full undo of its own change: refresh the
-                    // privacy tweak, and clear the recorded state of any
+                    // tweak state, and clear the recorded state of any
                     // component whose files it restored.
-                    self.privacy = privacy::snapshot();
+                    self.tweaks = tune::Tweak::ALL
+                        .iter()
+                        .map(|&t| tune::snapshot(t))
+                        .collect();
                     self.refresh_components_after_backup(&session);
                 }
                 Err(e) => self.log(LogKind::Error, format!("Restore failed: {e}")),

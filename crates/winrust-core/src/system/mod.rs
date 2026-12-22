@@ -5,11 +5,11 @@
 //! each keeps its own file and its own public path.
 
 pub mod gpu;
-pub mod privacy;
 pub mod privilege;
 pub mod process;
 pub mod service;
 pub mod system;
+pub mod tune;
 pub mod user;
 
 // `winrust_core::system::memory_status()` and `winrust_core::system::os_info()`
