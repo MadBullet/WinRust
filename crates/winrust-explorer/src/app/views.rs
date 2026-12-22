@@ -371,10 +371,7 @@ impl ExplorerApp {
                     } else {
                         RichText::new(label).size(12.0).weak()
                     };
-                    if ui
-                        .add(egui::Button::new(text).frame(false))
-                        .clicked()
-                    {
+                    if ui.add(egui::Button::new(text).frame(false)).clicked() {
                         clicked_cell.set(Some(key));
                     }
                 });

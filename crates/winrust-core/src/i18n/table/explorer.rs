@@ -76,7 +76,10 @@ pub static ENTRIES: &[(&str, &str)] = &[
     ("Profile", "Профиль"),
     ("Maximize", "Развернуть"),
     ("Minimize", "Свернуть"),
-    ("Icon-only drag image", "Только значок в изображении перетаскивания"),
+    (
+        "Icon-only drag image",
+        "Только значок в изображении перетаскивания",
+    ),
     ("Drive", "Диск"),
     ("{} is a virtual folder", "{} — виртуальная папка"),
     ("Folders", "Папки"),

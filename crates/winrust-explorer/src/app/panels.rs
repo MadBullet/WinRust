@@ -10,8 +10,8 @@ use egui::Color32;
 use egui::RichText;
 use std::path::PathBuf;
 use winrust_core::disk;
-use winrust_core::shell::KnownFolder;
 use winrust_core::i18n;
+use winrust_core::shell::KnownFolder;
 use winrust_core::t;
 use winrust_core::tf;
 use winrust_core::ts;
@@ -130,14 +130,11 @@ impl ExplorerApp {
             for (idx, tab) in self.tabs.iter().enumerate() {
                 let selected = idx == self.active;
                 let title = truncate_middle(&tab.title(), 22);
-                let btn = egui::Button::new(
-                    RichText::new(format!("  {}  ", title))
-                        .size(12.0)
-                        .strong(),
-                )
-                .frame(selected)
-                .rounding(6.0)
-                .min_size(egui::vec2(0.0, 26.0));
+                let btn =
+                    egui::Button::new(RichText::new(format!("  {}  ", title)).size(12.0).strong())
+                        .frame(selected)
+                        .rounding(6.0)
+                        .min_size(egui::vec2(0.0, 26.0));
                 let resp = ui.add(btn);
                 if resp.clicked() {
                     activate = Some(idx);
@@ -286,8 +283,7 @@ impl ExplorerApp {
                     ui.horizontal(|ui| {
                         ui.set_max_width(strip_w);
                         if editing {
-                            let mut buf =
-                                self.current().address_edit.clone().unwrap_or_default();
+                            let mut buf = self.current().address_edit.clone().unwrap_or_default();
                             let response = ui.add_sized(
                                 [strip_w - 26.0, 22.0],
                                 egui::TextEdit::singleline(&mut buf)
@@ -474,7 +470,12 @@ impl ExplorerApp {
                     }
                 },
             )
-            .on_hover_text(format!("{}: {}{}", t("Sort"), sort_key.label(), if sort_asc { " ▲" } else { " ▼" }));
+            .on_hover_text(format!(
+                "{}: {}{}",
+                t("Sort"),
+                sort_key.label(),
+                if sort_asc { " ▲" } else { " ▼" }
+            ));
 
             // ---- View: a segmented control, the Windows 11 shape.
             let mut view = self.current().view;
@@ -587,7 +588,9 @@ impl ExplorerApp {
                 let home_active = self.current().special == Some(Special::Computer);
                 let home_resp = ui.add(
                     egui::Button::new(
-                        RichText::new(format!("🏡  {}", t("Main page"))).size(13.0).strong(),
+                        RichText::new(format!("🏡  {}", t("Main page")))
+                            .size(13.0)
+                            .strong(),
                     )
                     .rounding(5.0)
                     .min_size(egui::vec2(ui.available_width(), 24.0))
@@ -629,11 +632,7 @@ impl ExplorerApp {
                                         Color32::from_rgb(96, 176, 255).gamma_multiply(0.35),
                                     );
                                 } else if resp.hovered() {
-                                    painter.rect_filled(
-                                        rect,
-                                        6.0,
-                                        Color32::from_rgb(40, 42, 52),
-                                    );
+                                    painter.rect_filled(rect, 6.0, Color32::from_rgb(40, 42, 52));
                                 }
                                 let center = rect.center();
                                 painter.text(
@@ -658,7 +657,11 @@ impl ExplorerApp {
                                 if resp.clicked() {
                                     nav = Some(path);
                                 }
-                                resp.on_hover_text(format!("{}\n{}", folder.label(), path.display()));
+                                resp.on_hover_text(format!(
+                                    "{}\n{}",
+                                    folder.label(),
+                                    path.display()
+                                ));
                             }
                         }
                     });
@@ -669,12 +672,10 @@ impl ExplorerApp {
                 // ---- Корзина
                 let bin_active = self.current().special == Some(Special::RecycleBin);
                 let bin_resp = ui.add(
-                    egui::Button::new(
-                        RichText::new(format!("🗑  {}", t("Recycle bin"))).size(13.0),
-                    )
-                    .rounding(5.0)
-                    .min_size(egui::vec2(ui.available_width(), 24.0))
-                    .frame(bin_active),
+                    egui::Button::new(RichText::new(format!("🗑  {}", t("Recycle bin"))).size(13.0))
+                        .rounding(5.0)
+                        .min_size(egui::vec2(ui.available_width(), 24.0))
+                        .frame(bin_active),
                 );
                 if bin_resp.clicked() {
                     nav_special = Special::of(KnownFolder::RecycleBin);
@@ -686,7 +687,9 @@ impl ExplorerApp {
                 ui.horizontal(|ui| {
                     let home_hit = ui.add(
                         egui::Button::new(
-                            RichText::new(format!("💻  {}", t("This PC"))).strong().size(12.5),
+                            RichText::new(format!("💻  {}", t("This PC")))
+                                .strong()
+                                .size(12.5),
                         )
                         .frame(self.current().special == Some(Special::Computer))
                         .rounding(5.0)
@@ -697,7 +700,11 @@ impl ExplorerApp {
                     }
                     if let Some(p) = KnownFolder::Profile.path() {
                         if ui
-                            .small_button(if self.tree_open.contains(&p) { "▾" } else { "▸" })
+                            .small_button(if self.tree_open.contains(&p) {
+                                "▾"
+                            } else {
+                                "▸"
+                            })
                             .on_hover_text(if self.tree_open.contains(&p) {
                                 t("Collapse")
                             } else {
@@ -710,8 +717,7 @@ impl ExplorerApp {
                             } else {
                                 self.tree_open.insert(p);
                             }
-                        }
-                        ;
+                        };
                     }
                 });
 
@@ -818,7 +824,12 @@ impl ExplorerApp {
                     ui.painter().rect_filled(
                         drop_rect,
                         3.0,
-                        Color32::from_rgba_unmultiplied(0, 120, 215, if hovering { 56 } else { 20 }),
+                        Color32::from_rgba_unmultiplied(
+                            0,
+                            120,
+                            215,
+                            if hovering { 56 } else { 20 },
+                        ),
                     );
                     ui.painter().rect_stroke(
                         drop_rect,
@@ -846,33 +857,42 @@ impl ExplorerApp {
 
         // Bottom strip: the settings menu.
         ui.add_space(2.0);
-        ui.menu_button(RichText::new(format!("⚙  {}", t("Settings"))).size(13.0).strong(), |ui| {
-            ui.set_min_width(210.0);
-            let mut hidden = self.current().show_hidden;
-            if ui.checkbox(&mut hidden, t("Hidden items")).changed() {
-                self.current_mut().show_hidden = hidden;
-                self.remember_prefs();
-                self.refresh();
-            }
-            let mut prev = self.preview_open;
-            if ui.checkbox(&mut prev, t("Preview pane")).changed() {
-                self.preview_open = prev;
-            }
-            let mut sidebar = self.sidebar_open;
-            if ui.checkbox(&mut sidebar, t("Navigation pane")).changed() {
-                self.sidebar_open = sidebar;
-            }
-            ui.separator();
-            if ui.button(t("Refresh (F5)")).clicked() {
-                self.refresh();
-                ui.close_menu();
-            }
-            if ui.button(t("Select all (Ctrl+A)")).clicked() {
-                let paths: Vec<PathBuf> = self.sorted_filtered().iter().map(|e| e.path.clone()).collect();
-                self.current_mut().selection = paths;
-                ui.close_menu();
-            }
-        })
+        ui.menu_button(
+            RichText::new(format!("⚙  {}", t("Settings")))
+                .size(13.0)
+                .strong(),
+            |ui| {
+                ui.set_min_width(210.0);
+                let mut hidden = self.current().show_hidden;
+                if ui.checkbox(&mut hidden, t("Hidden items")).changed() {
+                    self.current_mut().show_hidden = hidden;
+                    self.remember_prefs();
+                    self.refresh();
+                }
+                let mut prev = self.preview_open;
+                if ui.checkbox(&mut prev, t("Preview pane")).changed() {
+                    self.preview_open = prev;
+                }
+                let mut sidebar = self.sidebar_open;
+                if ui.checkbox(&mut sidebar, t("Navigation pane")).changed() {
+                    self.sidebar_open = sidebar;
+                }
+                ui.separator();
+                if ui.button(t("Refresh (F5)")).clicked() {
+                    self.refresh();
+                    ui.close_menu();
+                }
+                if ui.button(t("Select all (Ctrl+A)")).clicked() {
+                    let paths: Vec<PathBuf> = self
+                        .sorted_filtered()
+                        .iter()
+                        .map(|e| e.path.clone())
+                        .collect();
+                    self.current_mut().selection = paths;
+                    ui.close_menu();
+                }
+            },
+        )
         .on_hover_text(t("Settings"));
 
         if let Some(idx) = fav_drop {
@@ -957,8 +977,7 @@ impl ExplorerApp {
                         } else {
                             self.tree_open.insert(sub.clone());
                         }
-                    }
-                    ;
+                    };
                 } else {
                     ui.add_space(22.0);
                 }
@@ -988,7 +1007,11 @@ fn read_subdirs(path: &PathBuf) -> Vec<PathBuf> {
         .map(|e| e.path())
         .filter(|p| p.is_dir())
         .collect();
-    out.sort_by_key(|p| p.file_name().map(|n| n.to_string_lossy().to_lowercase()).unwrap_or_default());
+    out.sort_by_key(|p| {
+        p.file_name()
+            .map(|n| n.to_string_lossy().to_lowercase())
+            .unwrap_or_default()
+    });
     out.truncate(40);
     out
 }

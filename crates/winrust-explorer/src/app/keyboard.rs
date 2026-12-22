@@ -484,8 +484,7 @@ impl eframe::App for ExplorerApp {
         egui::TopBottomPanel::top("titlebar")
             .exact_height(34.0)
             .show(ctx, |ui| self.title_bar(ui));
-        egui::TopBottomPanel::top("commandbar")
-            .show(ctx, |ui| self.command_bar(ui));
+        egui::TopBottomPanel::top("commandbar").show(ctx, |ui| self.command_bar(ui));
         // Amber selection, Windows 11 Explorer's dark-selection kept in
         // this redesign: a warm brown rather than the default blue.
         ctx.style_mut(|s| {

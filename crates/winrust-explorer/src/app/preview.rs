@@ -24,10 +24,7 @@ impl ExplorerApp {
         // A big icon, the name under it — the Windows 11 preview pane.
         ui.vertical_centered(|ui| {
             let size = 64.0;
-            let (rect, _) = ui.allocate_exact_size(
-                egui::vec2(size, size),
-                egui::Sense::hover(),
-            );
+            let (rect, _) = ui.allocate_exact_size(egui::vec2(size, size), egui::Sense::hover());
             if let Some(id) = self.icon_for_path(ctx, &path, size as u32) {
                 ui.painter().image(
                     id,
