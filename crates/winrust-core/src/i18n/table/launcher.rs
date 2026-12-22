@@ -278,7 +278,6 @@ pub static ENTRIES: &[(&str, &str)] = &[
     ("Off", "Выключено"),
     ("Not disabled", "Не отключено"),
     ("Restore {}", "Восстановить {}"),
-    ("Administrator rights are required", "Требуются права администратора"),
     (
         "Undo the latest recorded change for this one via its backup",
         "Отмените последнее зафиксированное изменение для этой службы через её резервную копию",

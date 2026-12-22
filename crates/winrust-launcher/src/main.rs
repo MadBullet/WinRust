@@ -852,7 +852,7 @@ impl LauncherApp {
         // Restore point: the same safety net as a component install.
         let mut restore_sequence = None;
         if self.make_restore_point && tweak.needs_admin() {
-            let result = restore::create_restore_point(tf!("WinRust {}", tweak.title()));
+            let result = restore::create_restore_point(&tf!("WinRust {}", tweak.title()));
             if result.created {
                 restore_sequence = Some(result.sequence);
                 let msg = tf!("System Restore point #{} created", result.sequence);
