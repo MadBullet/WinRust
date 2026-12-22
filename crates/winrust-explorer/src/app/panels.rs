@@ -654,7 +654,7 @@ impl ExplorerApp {
                                     },
                                 );
                                 if resp.clicked() {
-                                    nav = Some(path);
+                                    nav = Some(path.clone());
                                 }
                                 resp.on_hover_text(format!(
                                     "{}\n{}",
