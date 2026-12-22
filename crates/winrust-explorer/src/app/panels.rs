@@ -108,8 +108,7 @@ impl ExplorerApp {
                 self.go_forward();
             }
             if ui
-                .button(RichText::new("↻").size(14.0))
-                .frame(false)
+                .add(egui::Button::new(RichText::new("↻").size(14.0)).frame(false))
                 .on_hover_text(t("Refresh (F5)"))
                 .clicked()
             {
@@ -117,8 +116,7 @@ impl ExplorerApp {
             }
             // Edit/jump by path, like the pencil in the reference.
             if ui
-                .button(RichText::new("✎").size(13.0))
-                .frame(false)
+                .add(egui::Button::new(RichText::new("✎").size(13.0)).frame(false))
                 .on_hover_text(t("Edit address (Ctrl+L)"))
                 .clicked()
             {
@@ -150,8 +148,7 @@ impl ExplorerApp {
                 }
             }
             if ui
-                .button(RichText::new("+").size(15.0).strong())
-                .frame(false)
+                .add(egui::Button::new(RichText::new("+").size(15.0).strong()).frame(false))
                 .on_hover_text(t("New tab (Ctrl+T)"))
                 .clicked()
             {
@@ -355,6 +352,7 @@ impl ExplorerApp {
                                     ui.close_menu();
                                 }
                             })
+                            .response
                             .on_hover_text(t("Jump to path"));
                         }
                     });
@@ -470,6 +468,7 @@ impl ExplorerApp {
                     }
                 },
             )
+            .response
             .on_hover_text(format!(
                 "{}: {}{}",
                 t("Sort"),
@@ -614,7 +613,7 @@ impl ExplorerApp {
                     KnownFolder::Videos,
                 ];
                 let per_row = 3;
-                let cell_w = (ui.available_width() - 4.0 * 2) / per_row as f32;
+                let cell_w = (ui.available_width() - 4.0 * 2.0) / per_row as f32;
                 for chunk in grid.chunks(per_row) {
                     ui.horizontal(|ui| {
                         for folder in chunk {
@@ -893,6 +892,7 @@ impl ExplorerApp {
                 }
             },
         )
+        .response
         .on_hover_text(t("Settings"));
 
         if let Some(idx) = fav_drop {
