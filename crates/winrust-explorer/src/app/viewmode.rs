@@ -145,3 +145,13 @@ pub(super) fn save_state(state: &PersistedState) {
         }
     }
 }
+
+/// The glyph shown in the segmented view control and the status bar.
+pub(super) fn view_glyph(v: ViewMode) -> &'static str {
+    match v {
+        ViewMode::Details => "▤",
+        ViewMode::List => "≡",
+        ViewMode::Tiles => "▦",
+        ViewMode::Content => "▤▤",
+    }
+}

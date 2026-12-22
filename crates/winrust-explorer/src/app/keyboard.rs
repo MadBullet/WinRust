@@ -479,8 +479,20 @@ impl eframe::App for ExplorerApp {
             }
         }
 
-        egui::TopBottomPanel::top("tabs").show(ctx, |ui| self.tab_bar(ui));
-        egui::TopBottomPanel::top("commandbar").show(ctx, |ui| self.command_bar(ui));
+        // The dark title bar carries the tab strip; everything else stays on
+        // the usual panels underneath it.
+        egui::TopBottomPanel::top("titlebar")
+            .exact_height(34.0)
+            .show(ctx, |ui| self.title_bar(ui));
+        egui::TopBottomPanel::top("commandbar")
+            .show(ctx, |ui| self.command_bar(ui));
+        // Amber selection, Windows 11 Explorer's dark-selection kept in
+        // this redesign: a warm brown rather than the default blue.
+        ctx.style_mut(|s| {
+            s.visuals.selection.bg_fill = egui::Color32::from_rgb(64, 52, 24);
+            s.visuals.selection.stroke = egui::Stroke::NONE;
+        });
+
         egui::TopBottomPanel::bottom("status")
             .exact_height(26.0)
             .show(ctx, |ui| self.status_bar(ui));
@@ -491,12 +503,14 @@ impl eframe::App for ExplorerApp {
                 .width_range(180.0..=520.0)
                 .show(ctx, |ui| self.preview_pane(ui, ctx));
         }
-        let sidebar_width = self.sidebar_width;
-        egui::SidePanel::left("sidebar")
-            .resizable(true)
-            .default_width(sidebar_width)
-            .width_range(180.0..=380.0)
-            .show(ctx, |ui| self.sidebar(ui, ctx));
+        if self.sidebar_open {
+            let sidebar_width = self.sidebar_width;
+            egui::SidePanel::left("sidebar")
+                .resizable(true)
+                .default_width(sidebar_width)
+                .width_range(180.0..=380.0)
+                .show(ctx, |ui| self.sidebar(ui, ctx));
+        }
         egui::CentralPanel::default().show(ctx, |ui| {
             let bg = ui.interact(
                 ui.available_rect_before_wrap(),

@@ -322,7 +322,7 @@ impl ExplorerApp {
         }
 
         let table = TableBuilder::new(ui)
-            .striped(true)
+            .striped(false)
             .resizable(true)
             .cell_layout(egui::Layout::left_to_right(egui::Align::Center))
             .column(Column::initial(26.0).at_least(24.0).clip(true))
@@ -333,37 +333,46 @@ impl ExplorerApp {
                     .resizable(true)
                     .range(120.0..=1400.0),
             )
-            .column(Column::initial(96.0).at_least(70.0).clip(true))
-            .column(Column::initial(150.0).at_least(90.0).clip(true))
-            .column(Column::initial(150.0).at_least(90.0).clip(true))
-            .column(Column::remainder().at_least(90.0).clip(true))
+            .column(Column::initial(170.0).at_least(110.0).clip(true))
+            .column(Column::initial(160.0).at_least(100.0).clip(true))
+            .column(Column::remainder().at_least(110.0).clip(true))
             .min_scrolled_height(0.0)
             .auto_shrink([false, false]);
 
-        let table = table.header(24.0, |mut header| {
+        let table = table.header(26.0, |mut header| {
             header.col(|ui| {
                 ui.label("");
             });
+            // Name · Date created · Date modified · Type - the order
+            // Windows 11 shows on a fresh install by default, minus the size
+            // column (which lives in the status bar and preview pane).
             for key in [
                 SortKeySerde::Name,
-                SortKeySerde::Size,
-                SortKeySerde::Modified,
                 SortKeySerde::Created,
+                SortKeySerde::Modified,
                 SortKeySerde::Type,
             ] {
                 header.col(|ui| {
-                    let arrow = if sort_key == key {
+                    let active = sort_key == key;
+                    let arrow = if active {
                         if sort_asc {
-                            " ▲"
+                            " ▾"
                         } else {
-                            " ▼"
+                            " ▴"
                         }
                     } else {
                         ""
                     };
                     let label = format!("{}{}", key.label(), arrow);
+                    // The active column is the brighter, bolder one, with the
+                    // chevron next to it - the Windows 11 sorted-column look.
+                    let text = if active {
+                        RichText::new(label).strong().size(12.0)
+                    } else {
+                        RichText::new(label).size(12.0).weak()
+                    };
                     if ui
-                        .add(egui::Button::new(RichText::new(label).strong()).frame(false))
+                        .add(egui::Button::new(text).frame(false))
                         .clicked()
                     {
                         clicked_cell.set(Some(key));
@@ -499,18 +508,10 @@ impl ExplorerApp {
                     }
                 });
                 row.col(|ui| {
-                    let size = if entry.is_dir {
-                        String::new()
-                    } else {
-                        disk::format_size(entry.size)
-                    };
-                    ui.label(RichText::new(size).monospace());
+                    ui.label(RichText::new(format_date(entry.created)).monospace());
                 });
                 row.col(|ui| {
                     ui.label(RichText::new(entry.modified_display()).monospace());
-                });
-                row.col(|ui| {
-                    ui.label(RichText::new(format_date(entry.created)).monospace());
                 });
                 row.col(|ui| {
                     let t = self.type_text(entry);
