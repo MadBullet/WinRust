@@ -22,7 +22,6 @@ fn main() -> eframe::Result<()> {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([1280.0, 800.0])
             .with_min_inner_size([720.0, 420.0])
-            .with_decorations(false)
             .with_title(title)
             .with_transparent(appearance.transparent),
         ..Default::default()

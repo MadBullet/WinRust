@@ -5,7 +5,6 @@ use super::tabs::{file_name_of, FileJob, Listing, Special, Tab};
 use super::viewmode::{load_state, FolderPrefs, SortKeySerde};
 use eframe::egui;
 use std::collections::HashMap;
-use std::collections::HashSet;
 use std::path::PathBuf;
 use std::sync::mpsc::channel;
 use std::sync::mpsc::Receiver;
@@ -85,10 +84,6 @@ pub struct ExplorerApp {
     pub(super) new_items_at: Option<std::time::Instant>,
     /// "Open with" entries for the current selection, same policy.
     pub(super) open_with: Vec<winrust_core::fileassoc::OpenWith>,
-    /// Folders expanded in the tree of the navigation pane.
-    pub(super) tree_open: HashSet<PathBuf>,
-    /// Whether the left navigation pane is visible (the command bar toggles it).
-    pub(super) sidebar_open: bool,
 }
 
 /// The floating label shown under the cursor during a drag & drop.
@@ -273,11 +268,6 @@ impl ExplorerApp {
             new_items: Vec::new(),
             new_items_at: None,
             open_with: Vec::new(),
-            tree_open: match KnownFolder::Profile.path() {
-                Some(p) => HashSet::from([p]),
-                None => HashSet::new(),
-            },
-            sidebar_open: true,
         };
         app.start_load(app.active);
         app
